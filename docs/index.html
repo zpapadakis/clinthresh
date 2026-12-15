@@ -591,7 +591,7 @@ function interpret(){
      $('i_rr').innerHTML = '<p class="note">The risk ratio cannot be calculated when a group has no events; only the risk difference is shown.</p>';
    }
  } else { $('i_rr').innerHTML = ''; }
- $('i_tech').textContent = tech;
+ $('i_tech').textContent = READMODE() ? 'Method: '+method.replace(' (P values from the Wald z statistic)','')+'.'+extra.replace('; P values use the Wald z statistic and are approximate with very few events','') : tech;
  $('i_refnote').innerHTML = (refRow ? 'Threshold source: '+esc(refRow.source)+(refRow.doi?' (<a href="https://doi.org/'+esc(refRow.doi)+'" target="_blank" rel="noopener">doi</a>)':'')+'. '+esc(refRow.method)+'. Level: '+esc(refRow.level)+'. '+esc(refRow.notes)+(/^Within/.test(refRow.level)?' <strong>Caution:</strong> this is a within-patient threshold. Applied to a between-group difference it can mislead in either direction: for low-risk treatments it makes equivalence easier to show and importance harder, while for surgery or injections patients may want more than a minimal change. Prefer a between-group smallest worthwhile effect where one exists, or report the proportion of patients reaching this threshold in each arm.':'')+'<br>' : 'Tightest bound: the narrowest symmetric threshold that the result would still satisfy. If your threshold was not fixed before the result was seen, use reading mode and report this range rather than a P value.<br>') + esc(tech);
 }
 
