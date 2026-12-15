@@ -48,7 +48,7 @@ ui <- fluidPage(
                        c("Enter my own" = "own", "Pick from the reference table" = "table")),
           conditionalPanel("input.src == 'own'", numericInput("sesoi", "Threshold, in the same units as the difference", 8, min = 0)),
           conditionalPanel("input.src == 'table'", selectInput("refrow", NULL, ref$label, width = "100%")),
-          textInput("units", "Units (for the sentence)", "points"),
+          textInput("units", "Units (sentence and plot axis)", "points"),
           textInput("lab", "Label", "My trial")
         ),
         mainPanel(
