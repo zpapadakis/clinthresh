@@ -28,7 +28,9 @@ trivial, practically equivalent, or inconclusive.
 Zero is judged with the interval supplied (usually the 95\% CI). The
 equivalence bounds are judged with \code{ci_eq} when supplied; otherwise with the
 same interval, which is the package default (one error rate, alpha = 0.025
-per one-sided test). With one interval the five patterns cannot overlap.
+per one-sided test). With one interval the five patterns cannot overlap. A
+limit that falls exactly on a bound counts as reaching it, so an interval of
+-6.8 to 6.5 is equivalent for any threshold of 6.8 or more.
 }
 \examples{
 classify_ci(-0.9, 0.2, sesoi = 1.8)   # RESTORE: practically equivalent

@@ -1,3 +1,12 @@
+# clinthresh 0.2.4
+
+* A point estimate is checked against its interval in the web app, the Shiny app, `tost_ci()` and `read_ci()`. Outside the interval: an error. Far from the middle: a warning that also mentions ratios (odds, risk, hazard), whose intervals are uneven and which must be entered as natural logs. Conclusions are then read from the limits of the interval and P values are not given (`NA` in R).
+* If a paper reports a 90% or 99% CI, zero and clinical importance are judged with the 95% CI calculated from it (new element `ci_95`). Before, the reported limits were used, so a 90% CI that just excluded zero was read as a real effect.
+* A limit exactly on a bound counts as reaching it, as the review states ("any threshold of 6.8 points or more").
+* Web app: minus signs, dashes, raised decimal points and decimal commas copied from papers are read correctly in number boxes (the browser used to drop a pasted "−"); text or missing values in pasted raw data are reported instead of skipped, which could shift the pairs; counts must be whole numbers; very small values are shown with enough decimals; thresholds in SD units are flagged; planning keeps alpha at 0.025 when the aim is switched; sample sizes up to 1,000,000 are found without delay; every invalid entry gives a specific message.
+* Functions check their inputs (degrees of freedom, SDs, group sizes, events, ICC). `read_ci()` gains `df`.
+* The review is cited as accepted for publication.
+
 # clinthresh 0.2.3
 
 Companion software for the review "Statistically Significant, Clinically Meaningful, or Neither? Clinical Thresholds and Equivalence Testing in Sports Medicine Rehabilitation" (Current Physical Medicine and Rehabilitation Reports).

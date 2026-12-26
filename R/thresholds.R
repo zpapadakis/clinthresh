@@ -19,7 +19,7 @@ swc <- function(x = NULL, sd = NULL, factor = 0.2) {
     if (is.null(x) || length(stats::na.omit(x)) < 2) stop("Supply `x` (at least two values) or `sd`.", call. = FALSE)
     sd <- stats::sd(x, na.rm = TRUE)
   }
-  check_num(sd, "sd"); check_num(factor, "factor")
+  check_pos(sd, "sd"); check_pos(factor, "factor")
   factor * sd
 }
 
@@ -32,7 +32,7 @@ swc <- function(x = NULL, sd = NULL, factor = 0.2) {
 #' sem_icc(sd = 20, icc = 0.90)
 #' @export
 sem_icc <- function(sd, icc) {
-  check_num(sd, "sd"); check_num(icc, "icc")
+  check_pos(sd, "sd"); check_num(icc, "icc")
   if (icc < 0 || icc > 1) stop("`icc` must be between 0 and 1.", call. = FALSE)
   sd * sqrt(1 - icc)
 }
@@ -58,7 +58,8 @@ mdc <- function(sem = NULL, sd = NULL, icc = NULL, level = 0.95) {
     if (is.null(sd) || is.null(icc)) stop("Supply `sem`, or both `sd` and `icc`.", call. = FALSE)
     sem <- sem_icc(sd, icc)
   }
-  check_num(sem, "sem")
+  check_num(sem, "sem"); check_level(level)
+  if (sem < 0) stop("`sem` must not be negative.", call. = FALSE)
   stats::qnorm(1 - (1 - level) / 2) * sqrt(2) * sem
 }
 
@@ -82,6 +83,7 @@ mdc <- function(sem = NULL, sd = NULL, icc = NULL, level = 0.95) {
 #' @export
 small_telescope <- function(n, type = c("two.sample", "paired", "one.sample"), alpha = 0.05, sd = NULL) {
   type <- match.arg(type)
+  check_count(n, "n", 3)
   d33 <- stats::power.t.test(n = n, sig.level = alpha, power = 1 / 3, type = type, sd = 1)$delta
   if (is.null(sd)) d33 else d33 * sd
 }
@@ -96,7 +98,8 @@ small_telescope <- function(n, type = c("two.sample", "paired", "one.sample"), a
 #' @param sd Standard deviation of the outcome (two-sample) or of the
 #'   within-pair differences (paired).
 #' @param true_diff Assumed true difference (default 0).
-#' @param alpha Alpha for each one-sided test (default 0.05).
+#' @param alpha Alpha for each one-sided test (default 0.025, which matches a
+#'   95% confidence interval).
 #' @param design `"two.sample"` or `"paired"`.
 #' @return Power (0 to 1).
 #' @export
@@ -127,6 +130,7 @@ power_equivalence <- function(n, sesoi, sd, true_diff = 0, alpha = 0.025,
 n_equivalence <- function(sesoi, sd, true_diff = 0, alpha = 0.025, power = 0.80,
                           design = c("two.sample", "paired")) {
   design <- match.arg(design)
+  check_pos(sesoi, "sesoi"); check_pos(sd, "sd"); check_num(true_diff, "true_diff")
   if (abs(true_diff) >= sesoi) stop("`true_diff` must be smaller than `sesoi` in absolute value.", call. = FALSE)
   for (n in 3:1e5) if (power_equivalence(n, sesoi, sd, true_diff, alpha, design) >= power) return(n)
   NA_integer_
@@ -153,7 +157,9 @@ n_equivalence <- function(sesoi, sd, true_diff = 0, alpha = 0.025, power = 0.80,
 n_noninferiority <- function(margin, sd, true_diff = 0, alpha = 0.025, power = 0.80,
                              design = c("two.sample", "paired")) {
   design <- match.arg(design)
-  if (margin <= 0) stop("`margin` must be positive.", call. = FALSE)
+  check_pos(margin, "margin"); check_pos(sd, "sd"); check_num(true_diff, "true_diff")
+  if (margin + true_diff <= 0)
+    stop("If the new option is truly worse by the margin or more, no sample size can show non-inferiority.", call. = FALSE)
   for (n in 3:1e5) {
     se <- if (design == "two.sample") sd * sqrt(2 / n) else sd / sqrt(n)
     df <- if (design == "two.sample") 2 * n - 2 else n - 1
@@ -181,7 +187,9 @@ n_noninferiority <- function(margin, sd, true_diff = 0, alpha = 0.025, power = 0
 proportion_reaching <- function(change, threshold, higher_is_better = TRUE, level = 0.95) {
   change <- stats::na.omit(change)
   hit <- if (higher_is_better) change >= threshold else change <= -abs(threshold)
-  n <- length(change); k <- sum(hit); p <- k / n
+  n <- length(change)
+  if (n == 0) stop("`change` has no values.", call. = FALSE)
+  k <- sum(hit); p <- k / n
   z <- stats::qnorm(1 - (1 - level) / 2)
   centre <- (p + z^2 / (2 * n)) / (1 + z^2 / n)
   half <- z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)

@@ -34,11 +34,7 @@ paper prints. Use 0.05 (a 90\% interval) to match bioequivalence or TOSTER
 defaults.}
 
 \item{df}{Degrees of freedom. \code{Inf} (default) uses the normal distribution;
-supply the trial's degrees of freedom for a t-based approximation.
-When the equivalence interval has the same level as the reported interval
-(for example \code{alpha = 0.025} with a 95\% CI), the reported limits are used as
-the equivalence interval, so the conclusion can be read straight off the
-printed interval even when the reported estimate is not its midpoint.}
+supply the trial's degrees of freedom for a t-based approximation.}
 }
 \value{
 An object of class \code{clinthresh_tost}: a list with the estimate,
@@ -51,6 +47,24 @@ Recovers the standard error from a reported confidence interval and runs
 the two one-sided tests (TOST) procedure against an equivalence margin.
 This lets a reader test equivalence for a published trial when only the
 abstract is available.
+}
+\details{
+The estimate is checked against the interval. An estimate outside the
+interval is an error. An estimate far from the middle gives a warning: the
+interval may belong to another result, may come from a ratio (odds, risk and
+hazard ratios have uneven intervals; analyze their natural logs) or may
+really be uneven, as bootstrap intervals can be. The pattern is then read
+from the limits of the interval, and the P values are \code{NA}, because P values
+recovered from an even interval would not match it.
+
+Zero and clinical importance are always judged with the 95\% CI. If another
+level is reported, the 95\% CI is calculated from it (element \code{ci_95}).
+A limit that falls exactly on a bound counts as reaching it.
+
+When the equivalence interval has the same level as the reported interval
+(for example \code{alpha = 0.025} with a 95\% CI), the reported limits are used as
+the equivalence interval, so the conclusion can be read straight off the
+printed interval even when the reported estimate is not its midpoint.
 }
 \examples{
 # KANON trial: KOOS4 difference 0.2 (95\% CI -6.5 to 6.8), margin 8 points

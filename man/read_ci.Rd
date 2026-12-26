@@ -10,7 +10,8 @@ read_ci(
   estimate = NULL,
   threshold = NULL,
   higher_is_better = TRUE,
-  level = 0.95
+  level = 0.95,
+  df = Inf
 )
 }
 \arguments{
@@ -26,10 +27,13 @@ a value the reader wrote down before reading the result).}
 difference is new minus standard and higher values favor the new option.}
 
 \item{level}{Level of the reported interval (default 0.95).}
+
+\item{df}{Degrees of freedom, used only when \code{level} is not 0.95. \code{Inf}
+(default) uses the normal distribution.}
 }
 \value{
 An object of class \code{clinthresh_read} with the elements \code{estimate},
-\code{ci}, \code{level}, \code{equivalence_holds_for}, \code{importance_holds_for} (\code{NA} when
+\code{ci}, \code{level}, \code{ci_95}, \code{equivalence_holds_for}, \code{importance_holds_for} (\code{NA} when
 the interval includes zero), \code{noninferiority_holds_for}, \code{threshold} and
 \code{pattern} (\code{NA} without a threshold).
 }
@@ -39,7 +43,7 @@ design. Tests against a threshold keep their error rate only when the
 threshold was fixed before the data were seen; a reader sees the result
 first. \code{read_ci()} therefore reports no P value against a threshold. It
 returns the range of thresholds for which each conclusion holds (Papadakis,
-under review; Neuhauser 2010) and, if a threshold from outside the data is
+accepted for publication; Neuhauser 2010) and, if a threshold from outside the data is
 supplied, the pattern of the interval against it (see \code{\link[=classify_ci]{classify_ci()}}).
 }
 \details{
@@ -47,7 +51,11 @@ With the reported 95\% CI (one-sided alpha = 0.025 per test):
 equivalence holds for any symmetric bound at least as wide as the larger
 absolute limit; clinical importance holds for any threshold up to the limit
 nearest zero (only when the interval excludes zero); and non-inferiority
-holds for any margin beyond the unfavorable limit.
+holds for any margin at least as wide as the unfavorable limit. If the paper
+reports another level, the 95\% CI is calculated from it and used instead.
+
+An \code{estimate} outside the interval is an error, and one far from its middle
+gives a warning (see \code{\link[=tost_ci]{tost_ci()}}).
 }
 \examples{
 # KANON (early minus optional ACL reconstruction), KOOS4 at 2 years

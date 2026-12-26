@@ -21,7 +21,8 @@ within-pair differences (paired).}
 
 \item{true_diff}{Assumed true difference (default 0).}
 
-\item{alpha}{Alpha for each one-sided test (default 0.05).}
+\item{alpha}{Alpha for each one-sided test (default 0.025, which matches a
+95\% confidence interval).}
 
 \item{power}{Target power (default 0.80; 0.90 is often preferred).}
 

@@ -5,14 +5,18 @@
 #' threshold was fixed before the data were seen; a reader sees the result
 #' first. `read_ci()` therefore reports no P value against a threshold. It
 #' returns the range of thresholds for which each conclusion holds (Papadakis,
-#' under review; Neuhauser 2010) and, if a threshold from outside the data is
+#' accepted for publication; Neuhauser 2010) and, if a threshold from outside the data is
 #' supplied, the pattern of the interval against it (see [classify_ci()]).
 #'
 #' With the reported 95% CI (one-sided alpha = 0.025 per test):
 #' equivalence holds for any symmetric bound at least as wide as the larger
 #' absolute limit; clinical importance holds for any threshold up to the limit
 #' nearest zero (only when the interval excludes zero); and non-inferiority
-#' holds for any margin beyond the unfavorable limit.
+#' holds for any margin at least as wide as the unfavorable limit. If the paper
+#' reports another level, the 95% CI is calculated from it and used instead.
+#'
+#' An `estimate` outside the interval is an error, and one far from its middle
+#' gives a warning (see [tost_ci()]).
 #'
 #' @param lower,upper Limits of the reported confidence interval.
 #' @param estimate Optional point estimate (defaults to the midpoint).
@@ -22,8 +26,10 @@
 #' @param higher_is_better For the non-inferiority range: `TRUE` if the
 #'   difference is new minus standard and higher values favor the new option.
 #' @param level Level of the reported interval (default 0.95).
+#' @param df Degrees of freedom, used only when `level` is not 0.95. `Inf`
+#'   (default) uses the normal distribution.
 #' @return An object of class `clinthresh_read` with the elements `estimate`,
-#'   `ci`, `level`, `equivalence_holds_for`, `importance_holds_for` (`NA` when
+#'   `ci`, `level`, `ci_95`, `equivalence_holds_for`, `importance_holds_for` (`NA` when
 #'   the interval includes zero), `noninferiority_holds_for`, `threshold` and
 #'   `pattern` (`NA` without a threshold).
 #' @examples
@@ -33,15 +39,19 @@
 #' read_ci(-4.9, 2.1, estimate = -1.38)$noninferiority_holds_for
 #' @export
 read_ci <- function(lower, upper, estimate = NULL, threshold = NULL,
-                    higher_is_better = TRUE, level = 0.95) {
+                    higher_is_better = TRUE, level = 0.95, df = Inf) {
   check_num(lower, "lower"); check_num(upper, "upper")
   if (!(upper > lower)) stop("`upper` must be larger than `lower`.", call. = FALSE)
+  check_level(level); check_df(df)
+  uneven <- check_estimate(estimate, lower, upper)
   est <- if (is.null(estimate)) (lower + upper) / 2 else estimate
-  imp <- if (lower > 0) lower else if (upper < 0) -upper else NA_real_
-  ni <- if (higher_is_better) max(0, -lower) else max(0, upper)
-  pat <- if (is.null(threshold)) NA_character_ else classify_ci(lower, upper, threshold)
-  structure(list(estimate = est, ci = c(lower, upper), level = level,
-                 equivalence_holds_for = max(abs(c(lower, upper))),
+  crit <- if (is.finite(df)) stats::qt(1 - (1 - level) / 2, df) else stats::qnorm(1 - (1 - level) / 2)
+  ci <- rescale_ci(est, (upper - lower) / (2 * crit), lower, upper, level, 0.95, df, uneven)
+  imp <- if (ci[1] > 0) ci[1] else if (ci[2] < 0) -ci[2] else NA_real_
+  ni <- if (higher_is_better) max(0, -ci[1]) else max(0, ci[2])
+  pat <- if (is.null(threshold)) NA_character_ else classify_ci(ci[1], ci[2], threshold)
+  structure(list(estimate = est, ci = c(lower, upper), level = level, ci_95 = ci,
+                 equivalence_holds_for = max(abs(ci)),
                  importance_holds_for = imp, noninferiority_holds_for = ni,
                  threshold = if (is.null(threshold)) NA_real_ else threshold,
                  pattern = pat), class = "clinthresh_read")
@@ -52,6 +62,8 @@ print.clinthresh_read <- function(x, digits = 2, ...) {
   n <- function(v) formatC(v, digits = digits, format = "f")
   cat("Reading a published result (no test against a post hoc threshold)\n")
   cat(sprintf("  Estimate %s (%g%% CI %s to %s)\n", n(x$estimate), 100 * x$level, n(x$ci[1]), n(x$ci[2])))
+  if (abs(x$level - 0.95) > 1e-9)
+    cat(sprintf("  95%% CI calculated from it: %s to %s (used below)\n", n(x$ci_95[1]), n(x$ci_95[2])))
   cat(sprintf("  Equivalence holds for symmetric bounds >= %s\n", n(x$equivalence_holds_for)))
   cat(sprintf("  Importance holds for thresholds <= %s\n",
               if (is.na(x$importance_holds_for)) "none (interval includes zero)" else n(x$importance_holds_for)))

@@ -31,9 +31,9 @@ plot_equivalence <- function(..., xlab = "Difference (outcome units)") {
     blo = vapply(xs, function(x) x$bounds[1], numeric(1)),
     bhi = vapply(xs, function(x) x$bounds[2], numeric(1)),
     pattern = vapply(xs, `[[`, character(1), "pattern"),
-    ptost = vapply(xs, function(x) format_p(x$p_tost), character(1)))
+    ptost = vapply(xs, function(x) p_eq(x$p_tost), character(1)))
   d$y <- as.numeric(d$label)
-  d$txt <- paste0(d$pattern, "; TOST P = ", d$ptost)
+  d$txt <- paste0(d$pattern, "; TOST ", d$ptost)
   ggplot2::ggplot(d) +
     ggplot2::geom_rect(ggplot2::aes(xmin = blo, xmax = bhi, ymin = y - 0.35, ymax = y + 0.35),
                        fill = "grey88") +

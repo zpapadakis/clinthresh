@@ -23,7 +23,8 @@ within-pair differences (paired).}
 
 \item{true_diff}{Assumed true difference (default 0).}
 
-\item{alpha}{Alpha for each one-sided test (default 0.05).}
+\item{alpha}{Alpha for each one-sided test (default 0.025, which matches a
+95\% confidence interval).}
 
 \item{design}{\code{"two.sample"} or \code{"paired"}.}
 }

@@ -18,10 +18,10 @@ ref$label <- paste0(ifelse(grepl("^Within", ref$level), "[within-patient] ",
 cite_text <- paste(
   "If this tool helped your work, please cite: Papadakis Z. Statistically significant, clinically",
   "meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine",
-  "rehabilitation. Curr Phys Med Rehabil Rep. Manuscript under review.",
+  "rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication.",
   "Software: Papadakis Z. clinthresh: clinical thresholds and equivalence tests (R package).")
 
-fp <- function(p) if (p < 0.001) "< 0.001" else if (p < 0.01) sprintf("%.3f", p) else sprintf("%.2f", p)
+fp <- function(p) if (is.na(p)) "not shown" else if (p < 0.001) "< 0.001" else if (p < 0.01) sprintf("%.3f", p) else sprintf("%.2f", p)
 
 theme_app <- if (requireNamespace("bslib", quietly = TRUE)) bslib::bs_theme(version = 5, bootswatch = "flatly") else NULL
 
@@ -38,7 +38,7 @@ ui <- fluidPage(
           radioButtons("rmode", "What are you doing?",
                        c("Reading a published trial (threshold not fixed by me in advance)" = "read",
                          "Planning or reporting my own trial (threshold fixed in advance)" = "plan")),
-          p("Enter a between-group difference and its confidence interval as reported in a paper."),
+          p("Enter a between-group difference (no effect = 0) and its confidence interval as reported in a paper. Do not enter odds, risk or hazard ratios (no effect = 1) as they are; use their natural logs."),
           numericInput("lo", "Lower confidence limit", -6.5),
           numericInput("hi", "Upper confidence limit", 6.8),
           numericInput("est", "Point estimate (optional; blank = CI midpoint)", NA),
@@ -52,6 +52,7 @@ ui <- fluidPage(
           textInput("lab", "Label", "My trial")
         ),
         mainPanel(
+          uiOutput("check"),
           div(class = "verdict", textOutput("verdict")),
           textOutput("meaning"),
           plotOutput("plot", height = "220px"),
@@ -103,18 +104,43 @@ ui <- fluidPage(
   div(class = "cite", cite_text)
 )
 
+# a number box that holds one number (an empty box gives NA or NULL)
+ok <- function(x) length(x) == 1 && is.numeric(x) && is.finite(x)
+
 server <- function(input, output, session) {
   thr <- reactive({
     if (input$src == "own") input$sesoi else ref$value_num[match(input$refrow, ref$label)]
   })
   res <- reactive({
-    req(is.finite(input$lo), is.finite(input$hi), input$hi > input$lo, is.finite(thr()), thr() > 0)
-    tost_ci(input$lo, input$hi, sesoi = thr(),
-            estimate = if (is.na(input$est)) NULL else input$est,
-            level = as.numeric(input$lvl), df = if (is.na(input$df)) Inf else input$df)
+    validate(
+      need(ok(input$lo) && ok(input$hi) && input$hi > input$lo, "Enter a lower limit below the upper limit."),
+      need(ok(thr()) && thr() > 0, "Enter a positive threshold."),
+      need(!ok(input$df) || input$df >= 1, "Degrees of freedom must be 1 or more, or leave the box blank."))
+    validate(need(!ok(input$est) || (input$est >= input$lo && input$est <= input$hi),
+      "Your point estimate is outside the confidence interval. Check the numbers, or leave the point estimate blank."))
+    # tost_ci() warns about an estimate that does not fit; the app shows that warning above the result
+    msg <- NULL
+    r <- withCallingHandlers(
+      tost_ci(input$lo, input$hi, sesoi = thr(), estimate = if (ok(input$est)) input$est,
+              level = as.numeric(input$lvl), df = if (ok(input$df)) input$df else Inf),
+      warning = function(w) { msg <<- conditionMessage(w); invokeRestart("muffleWarning") })
+    r$check <- msg
+    r
   })
-  rd <- reactive(read_ci(input$lo, input$hi, estimate = if (is.na(input$est)) NULL else input$est,
-                          threshold = thr(), level = as.numeric(input$lvl)))
+  rd <- reactive({
+    res()
+    suppressWarnings(read_ci(input$lo, input$hi, estimate = if (ok(input$est)) input$est, threshold = thr(),
+                             level = as.numeric(input$lvl), df = if (ok(input$df)) input$df else Inf))
+  })
+  output$check <- renderUI({
+    r <- res()
+    m <- c(if (!is.null(r$check)) paste("Please check:", gsub("`estimate`", "your point estimate", r$check, fixed = TRUE)),
+           if (abs(r$level - 0.95) > 1e-9) sprintf("The paper reports a %g%% CI. The 95%% CI calculated from it is %.2f to %.2f; zero and clinical importance are judged with it.",
+                                                   100 * r$level, r$ci_95[1], r$ci_95[2]),
+           if (input$src == "table" && ref$unit[match(input$refrow, ref$label)] != "points")
+             "This threshold is in SD units. Use it only if your difference is standardized; otherwise multiply it by the SD and enter your own threshold.")
+    if (length(m)) div(class = "alert alert-warning", lapply(m, tags$div))
+  })
   output$verdict <- renderText(paste("Pattern:", res()$pattern))
   output$meaning <- renderText(switch(sub(" \\(.*", "", res()$pattern),
     "Clinically important" = "What it means: the effect is real and large enough to matter to patients.",
@@ -159,9 +185,17 @@ server <- function(input, output, session) {
     tags$p(tags$em(sprintf("Threshold source: %s. %s. Level: %s. %s%s", ref$source[i], ref$method[i], ref$level[i], ref$notes[i], caution)))
   })
   n_req <- reactive({
-    req(input$p_sesoi > 0, input$p_sd > 0)
-    if (input$aim == "eq") n_equivalence(input$p_sesoi, input$p_sd, input$p_true, input$p_alpha, input$p_power, input$des)
+    validate(
+      need(ok(input$p_sesoi) && input$p_sesoi > 0 && ok(input$p_sd) && input$p_sd > 0, "Enter a positive margin and SD."),
+      need(ok(input$p_true), "Enter the expected true difference (usually 0)."),
+      need(ok(input$p_alpha) && input$p_alpha > 0 && input$p_alpha < 0.5, "Enter an alpha between 0 and 0.5."))
+    validate(need(if (input$aim == "eq") abs(input$p_true) < input$p_sesoi else input$p_sesoi + input$p_true > 0,
+      if (input$aim == "eq") "The expected true difference must be smaller than the margin."
+      else "If the new option is truly worse by the margin or more, no sample size can show non-inferiority."))
+    n <- if (input$aim == "eq") n_equivalence(input$p_sesoi, input$p_sd, input$p_true, input$p_alpha, input$p_power, input$des)
     else n_noninferiority(input$p_sesoi, input$p_sd, input$p_true, input$p_alpha, input$p_power, input$des)
+    validate(need(!is.na(n), "More than 100,000 would be needed. Check the margin and the SD."))
+    n
   })
   output$n_out <- renderText({
     unit <- if (input$des == "paired") "participants (pairs)" else "participants per group"
@@ -170,13 +204,18 @@ server <- function(input, output, session) {
   output$n_note <- renderText("Plan around the smallest effect that matters, not around an effect reported in an earlier small study; add allowance for dropout.")
   output$powercurve <- renderPlot({
     req(input$aim == "eq")
-    ns <- seq(5, max(20, 2 * n_req()), by = 1)
+    ns <- unique(round(seq(3, max(20, 2 * n_req()), length.out = 200)))
     pw <- vapply(ns, function(n) power_equivalence(n, input$p_sesoi, input$p_sd, input$p_true, input$p_alpha, input$des), numeric(1))
     ggplot(data.frame(n = ns, power = pw), aes(n, power)) + geom_line() +
       geom_hline(yintercept = input$p_power, linetype = "dashed") +
       labs(x = "Sample size", y = "Power of the equivalence test") + theme_classic(base_size = 13)
   })
   output$thr <- renderTable({
+    validate(
+      need(ok(input$t_sd) && input$t_sd > 0, "Enter a positive SD."),
+      need(ok(input$t_icc) && input$t_icc >= 0 && input$t_icc <= 1, "Enter an ICC between 0 and 1."),
+      need(ok(input$t_factor) && input$t_factor > 0, "Enter a positive SWC factor."),
+      need(ok(input$t_n) && input$t_n >= 3 && input$t_n == round(input$t_n), "Enter the original n as a whole number of at least 3."))
     s <- swc(sd = input$t_sd, factor = input$t_factor)
     se <- sem_icc(input$t_sd, input$t_icc)
     m <- mdc(sem = se, level = as.numeric(input$t_lvl))

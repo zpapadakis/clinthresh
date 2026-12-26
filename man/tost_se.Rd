@@ -22,11 +22,7 @@ paper prints. Use 0.05 (a 90\% interval) to match bioequivalence or TOSTER
 defaults.}
 
 \item{df}{Degrees of freedom. \code{Inf} (default) uses the normal distribution;
-supply the trial's degrees of freedom for a t-based approximation.
-When the equivalence interval has the same level as the reported interval
-(for example \code{alpha = 0.025} with a 95\% CI), the reported limits are used as
-the equivalence interval, so the conclusion can be read straight off the
-printed interval even when the reported estimate is not its midpoint.}
+supply the trial's degrees of freedom for a t-based approximation.}
 }
 \value{
 An object of class \code{clinthresh_tost} (see \code{\link[=tost_ci]{tost_ci()}}).

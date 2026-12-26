@@ -17,11 +17,13 @@
 #' @export
 tost_means <- function(m1, sd1, n1, m2 = NULL, sd2 = NULL, n2 = NULL, sesoi,
                        alpha = 0.025, welch = TRUE, paired = FALSE) {
+  check_num(m1, "m1"); check_pos(sd1, "sd1"); check_count(n1, "n1", 2)
   if (paired) {
     return(tost_se(m1, sd1 / sqrt(n1), sesoi, alpha = alpha, df = n1 - 1))
   }
   if (is.null(m2) || is.null(sd2) || is.null(n2))
     stop("Give `m2`, `sd2` and `n2`, or set `paired = TRUE`.", call. = FALSE)
+  check_num(m2, "m2"); check_pos(sd2, "sd2"); check_count(n2, "n2", 2)
   v1 <- sd1^2 / n1; v2 <- sd2^2 / n2
   if (welch) {
     se <- sqrt(v1 + v2); df <- (v1 + v2)^2 / (v1^2 / (n1 - 1) + v2^2 / (n2 - 1))
@@ -47,6 +49,8 @@ tost_means <- function(m1, sd1, n1, m2 = NULL, sd2 = NULL, n2 = NULL, sesoi,
 #' tost_prop(13, 274, 17, 266, sesoi = 5)
 #' @export
 tost_prop <- function(x1, n1, x2, n2, sesoi, alpha = 0.025) {
+  check_count(x1, "x1"); check_count(x2, "x2"); check_count(n1, "n1", 1); check_count(n2, "n2", 1)
+  if (x1 > n1 || x2 > n2) stop("Events cannot exceed the group size.", call. = FALSE)
   p1 <- x1 / n1; p2 <- x2 / n2
   se <- 100 * sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
   if (se == 0) stop("Standard error is zero; the Wald method cannot be used.", call. = FALSE)
