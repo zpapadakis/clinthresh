@@ -49,6 +49,8 @@ footer{max-width:1060px;margin:10px auto 40px;padding:0 16px;color:var(--muted);
 footer .card{color:var(--ink)}
 a{color:var(--accent)}
 .err{color:var(--bad)}
+.checkbox{border-left:4px solid var(--warn);padding:8px 12px;margin:0 0 12px;background:var(--bg);border-radius:8px}
+.checkbox:empty{display:none}
 </style>
 </head>
 <body>
@@ -124,6 +126,7 @@ a{color:var(--accent)}
 </div>
 <div class="card" aria-live="polite">
 <div class="citebox"><strong>Using this in a paper, talk or class?</strong> Please cite the review: <span id="i_citeref"></span> <button class="copy" data-copy="i_citeref" data-label="Copy reference">Copy reference</button></div>
+<p class="checkbox" id="i_check"></p>
 <p class="verdict" id="i_verdict"></p>
 <p class="meaning" id="i_meaning"></p>
 <div id="i_plot"></div>
@@ -157,6 +160,7 @@ a{color:var(--accent)}
 <p class="note">Example loaded: UKSTAR, functional brace vs cast after Achilles tendon rupture, ATRS at 9 months. The 8-point MCID was pre-specified for superiority, not as a non-inferiority margin, so in reading mode the app reports the range of margins the result supports.</p>
 </div>
 <div class="card" aria-live="polite">
+<p class="checkbox" id="n_check"></p>
 <p class="verdict" id="n_verdict"></p>
 <p class="meaning" id="n_meaning"></p>
 <div id="n_plot"></div>
@@ -233,7 +237,7 @@ a{color:var(--accent)}
 <h3 style="font-size:1.05rem">Reading mode and planning mode</h3>
 <p class="note">Tests against a threshold keep their error rate only if the threshold was fixed before the data were seen, as in a trial protocol. Use planning mode for that. When you read a published trial, you see the result first, so reading mode gives no P value against your threshold. It reports the pattern of the 95% CI against your threshold and the range of thresholds for which each conclusion holds: equivalence for any bound at least as wide as the larger absolute limit, importance for any threshold up to the limit nearest zero, and non-inferiority for any margin beyond the unfavorable limit. Write your threshold down, with its source and level (within-patient or between-group), before you open the results.</p>
 <h3 style="font-size:1.05rem">Cite</h3>
-<p id="citetext">Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Manuscript under review.<br>Software: Papadakis Z. clinthresh: clinical thresholds and equivalence tests (R package and web app). Zenodo. <a href="https://doi.org/10.5281/zenodo.24022248">https://doi.org/10.5281/zenodo.24022248</a></p>
+<p id="citetext">Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication.<br>Software: Papadakis Z. clinthresh: clinical thresholds and equivalence tests (R package and web app). Zenodo. <a href="https://doi.org/10.5281/zenodo.24022248">https://doi.org/10.5281/zenodo.24022248</a></p>
 <p>R package, source code and the threshold table: <a href="https://github.com/zpapadakis/clinthresh">github.com/zpapadakis/clinthresh</a>. Worked examples from the review: <a href="https://doi.org/10.17605/OSF.IO/ZQM24">doi.org/10.17605/OSF.IO/ZQM24</a>.</p>
 <p class="note">Free and open source (MIT license). The calculations are a JavaScript port of the clinthresh R package and were checked against it and against the TOSTER R package (same P values to four significant figures for the published examples in the review and for the means, paired and proportion inputs). The author developed this app and the R package with the help of an AI assistant (Claude, Anthropic), tested them and is responsible for them. Report errors or suggest thresholds through the GitHub repository.</p>
 </div>
@@ -391,6 +395,18 @@ REF.forEach(function(r){ var m = String(r.value).match(/-?\d+(\.\d+)?/); r.num =
 var $ = function(id){ return document.getElementById(id); };
 function num(id){ var v = $(id).value; return v === '' ? NaN : parseFloat(v); }
 function radio(n){ return document.querySelector('input[name="'+n+'"]:checked').value; }
+// Does an entered point estimate fit the reported interval? '' = yes (or left blank), 'outside' or 'offcenter'.
+// Tolerance: 15% of the half-width, or one unit in the last reported decimal place, whichever is larger
+// (never more than half of the half-width). Takes the ids of the inputs, so that trailing zeros (1.0) count as decimals.
+function estCheck(estId, loId, hiId){
+ var est = num(estId), lo = num(loId), hi = num(hiId), half = (hi-lo)/2;
+ if(!isFinite(est)) return '';
+ if(est < lo || est > hi) return 'outside';
+ var dec = Math.max.apply(null, [loId, hiId].map(function(id){ return ($(id).value.split('.')[1]||'').length; }));
+ return Math.abs(est-(lo+hi)/2) > Math.max(0.15*half, Math.min(0.5*half, Math.pow(10,-dec))) + 1e-9 ? 'offcenter' : '';
+}
+var EST_OUTSIDE = 'Your point estimate is outside the confidence interval. Check the numbers, or leave the point estimate blank.';
+function estWarning(lo, hi){ return 'Please check: your point estimate is not near the middle of the interval ('+f((lo+hi)/2)+'). Enter the result of the same study that reported the interval. If the numbers are right, the interval is uneven (for example, from a bootstrap), and the results below are only approximate.'; }
 function f(x,d){ if(!isFinite(x)) return '–'; d = d===undefined?2:d; var s = x.toFixed(d); return s.replace('-', '−'); }
 function pTxt(p){ var s=CT.fmtP(p); return s.charAt(0)==='<' ? s : '= '+s; }
 function pf(p){ return CT.fmtP(p); }
@@ -454,8 +470,8 @@ function plotRR(el, o){
  s += '</svg>'; el.innerHTML = s;
 }
 
-var PAPER_REF = 'Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Manuscript under review.';
-var PAPER_SHORT = 'Papadakis, under review';
+var PAPER_REF = 'Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication.';
+var PAPER_SHORT = 'Papadakis, accepted for publication';
 var SOFT_REF = 'Papadakis Z. clinthresh: clinical thresholds and equivalence tests (R package and web app). Zenodo. https://doi.org/10.5281/zenodo.24022248';
 var PRESETS = [
  {label:'Example 1 · Hip arthroscopy vs physiotherapy for femoroacetabular impingement (iHOT-33, meta-analysis)', mode:'ci', lo:6.54, hi:14.76, est:10.65, s:6, units:'points', note:'Lamo-Espinosa et al.; 6-point MCID adopted by the meta-analysts. Pattern: clinically important; clears any threshold up to 6.54 points.'},
@@ -512,12 +528,14 @@ function interpret(){
  var src = radio('i_src'); $('i_own').hidden = src!=='own'; $('i_tab').hidden = src!=='table';
  var s, refRow = null;
  if(src==='own') s = num('i_sesoi'); else { refRow = REF[parseInt($('i_ref').value,10)]; s = refRow.num; }
- var clear = function(msg){ $('i_verdict').innerHTML='<span class="err">'+msg+'</span>'; ['i_meaning','i_plot','i_rr','i_table','i_sentence','i_refnote','i_methods','i_tech'].forEach(function(k){$(k).innerHTML='';}); };
+ var clear = function(msg){ $('i_check').textContent=''; $('i_verdict').innerHTML='<span class="err">'+msg+'</span>'; ['i_meaning','i_plot','i_rr','i_table','i_sentence','i_refnote','i_methods','i_tech'].forEach(function(k){$(k).innerHTML='';}); };
  if(!(isFinite(s)&&s>0)) return clear('Enter a positive threshold.');
  var r, lvl = 0.95, method = '', extra = '', RR = null;
  if(mode==='ci'){
    var lo = num('i_lo'), hi = num('i_hi'); lvl = parseFloat($('i_lvl').value);
    if(!(isFinite(lo)&&isFinite(hi)&&hi>lo)) return clear('Enter a lower limit below the upper limit.');
+   var ec = estCheck('i_est','i_lo','i_hi');
+   if(ec==='outside') return clear(EST_OUTSIDE);
    r = CT.tostCI(lo, hi, [-s, s], {estimate: num('i_est'), level: lvl, alpha: alpha, df: num('i_df')});
    method = 'the standard error recovered from the reported interval'+(isFinite(num('i_df'))?' (t, '+num('i_df')+' df)':' (normal approximation)');
  } else {
@@ -554,6 +572,7 @@ function interpret(){
      method = 'risk difference with Newcombe hybrid score intervals (P values from the Wald z statistic)';
    }
  }
+ $('i_check').textContent = ec==='offcenter' ? estWarning(lo, hi) : '';
  var lo2 = r.ciReported[0], hi2 = r.ciReported[1];
  var key = r.pattern.replace(/ \(.*/,''), m = MEAN[key];
  var big = key==='Clinically important', up = r.estimate>0;
@@ -597,7 +616,9 @@ function interpret(){
 
 function noninf(){
  var lo = num('n_lo'), hi = num('n_hi'), est = num('n_est'), lvl = parseFloat($('n_lvl').value), m = num('n_m'), alpha = READMODE() ? (1-lvl)/2 : parseFloat($('n_alpha').value), hb = radio('n_dir')==='hb';
- if(!(isFinite(lo)&&isFinite(hi)&&hi>lo&&isFinite(m)&&m>0)){ $('n_verdict').innerHTML='<span class="err">Enter a lower limit below the upper limit and a positive margin.</span>'; ['n_meaning','n_plot','n_table','n_sentence'].forEach(function(k){$(k).innerHTML='';}); return; }
+ var bad = !(isFinite(lo)&&isFinite(hi)&&hi>lo&&isFinite(m)&&m>0) ? 'Enter a lower limit below the upper limit and a positive margin.' : (estCheck('n_est','n_lo','n_hi')==='outside' ? EST_OUTSIDE : '');
+ $('n_check').textContent = !bad && estCheck('n_est','n_lo','n_hi') ? estWarning(lo, hi) : '';
+ if(bad){ $('n_verdict').innerHTML='<span class="err">'+bad+'</span>'; ['n_meaning','n_plot','n_table','n_sentence'].forEach(function(k){$(k).innerHTML='';}); return; }
  var r = CT.nonInf(lo, hi, m, {estimate: est, level: lvl, alpha: alpha, higherBetter: hb});
  var col = r.nonInferior ? 'var(--good)' : 'var(--bad)';
  $('n_verdict').innerHTML = (r.nonInferior?'Non-inferior':'Non-inferiority not shown')+'<span class="pill" style="color:'+col+'">P '+pTxt(r.p)+'</span>';
