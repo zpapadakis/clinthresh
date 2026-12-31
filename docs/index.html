@@ -569,7 +569,7 @@ function plotRR(el, o){
 
 var PAPER_REF = 'Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication.';
 var PAPER_SHORT = 'Papadakis, accepted for publication';
-var SOFT_REF = 'Papadakis Z. clinthresh: clinical thresholds and equivalence tests (R package and web app). Zenodo. https://doi.org/10.5281/zenodo.24022248';
+var SOFT_DOI = 'https://doi.org/10.5281/zenodo.24022248';
 var PRESETS = [
  {label:'Example 1 · Hip arthroscopy vs physiotherapy for femoroacetabular impingement (iHOT-33, meta-analysis)', mode:'ci', lo:6.54, hi:14.76, est:10.65, s:6, units:'points', note:'Lamo-Espinosa et al.; 6-point MCID adopted by the meta-analysts. Pattern: clinically important; clears any threshold up to 6.54 points.'},
  {label:'Example 2 · Low- vs high-compression rehab, insertional Achilles tendinopathy (VISA-A)', mode:'ci', lo:6.2, hi:19.6, est:12.9, s:10, units:'points', note:'Pringels et al.; MCID of 10 set by the trialists. Pattern: real, importance unclear; clears thresholds only up to 6.2 points.'},
@@ -601,7 +601,7 @@ function methodsSentence(r, method, s, units, alpha, srcRow){
  var eqL = +(100*(1-2*alpha)).toFixed(1);
  return (big?'Clinical importance was tested with a one-sided minimum-effect test':'Equivalence was tested with the two one-sided tests (TOST) procedure')+', based on '+(/^the /.test(method)?'':'a ')+method+(big?', against a threshold of ':', against equivalence bounds of ±')+f(s)+u+
   (srcRow ? ' ('+srcRow.source+')' : '')+
-  ', at α = '+alpha+', which corresponds to checking whether the '+eqL+'% confidence interval lies '+(big?'entirely beyond the threshold.':'within the bounds.')+' The result was classified against zero and the bounds as described by Papadakis ('+PAPER_SHORT.replace('Papadakis, ','')+'), using the clinthresh web app (https://zpapadakis.github.io/clinthresh/; '+SOFT_REF.replace(/^.*Zenodo\. /,'')+').';
+  ', at α = '+alpha+', which corresponds to checking whether the '+eqL+'% confidence interval lies '+(big?'entirely beyond the threshold.':'within the bounds.')+' The result was classified against zero and the bounds as described by Papadakis ('+PAPER_SHORT.replace('Papadakis, ','')+'), using the clinthresh web app (https://zpapadakis.github.io/clinthresh/; '+SOFT_DOI+').';
 }
 var LASTMODE='ci';
 function READMODE(){ var e=document.querySelector('input[name="g_mode"]:checked'); return !e || e.value==='read'; }
@@ -730,7 +730,7 @@ function interpretNow(){
    $('i_table').innerHTML = '<tr><th>Estimate</th><th>Reported '+Math.round(100*lvl)+'% CI</th><th>P vs 0</th><th>Your threshold</th><th>Equivalence holds for bounds ≥</th><th>Importance holds for thresholds ≤</th></tr>'+
     '<tr><td>'+f(r.estimate)+'</td><td>'+f(lo2)+' to '+f(hi2)+'</td><td>'+pt(r.pNhst)+'</td><td>±'+f(s)+'</td><td>±'+f(r.tightest)+'</td><td>'+(isFinite(cl)?f(cl)+side:'none (CI includes zero)')+'</td></tr>';
    $('i_sentence').textContent = 'The difference was '+f(r.estimate)+u+' ('+Math.round(100*lvl)+'% CI '+f(lo2)+' to '+f(hi2)+'). The interval supports practical equivalence for any bound of ±'+f(r.tightest)+u+' or wider'+(isFinite(cl)?' and a clinically important effect for any threshold up to '+f(cl)+u:', and because it includes zero it cannot show a clinically important effect for any threshold')+'. Against a threshold of '+f(s)+u+(refRow?' ('+refRow.source+', '+refRow.level.toLowerCase()+')':'')+', the result is '+r.pattern.charAt(0).toLowerCase()+r.pattern.slice(1)+'. No P value is given against this threshold, because it was not fixed before the result was seen.';
-   $('i_methods').textContent = (Math.abs(lvl-0.95)>1e-9?'The 95% confidence interval, calculated from the reported '+Math.round(100*lvl)+'% interval,':'The reported 95% confidence interval')+' was compared with zero and with a threshold of '+f(s)+u+(refRow?' ('+refRow.source+')':'')+', and the result was described by the range of thresholds for which each conclusion holds (the smallest supported equivalence bound and the largest threshold cleared), following Papadakis ('+PAPER_SHORT.replace('Papadakis, ','')+'); no test was performed against a threshold chosen after the result was seen. Calculations used the clinthresh web app (https://zpapadakis.github.io/clinthresh/; '+SOFT_REF.replace(/^.*Zenodo\. /,'')+').';
+   $('i_methods').textContent = (Math.abs(lvl-0.95)>1e-9?'The 95% confidence interval, calculated from the reported '+Math.round(100*lvl)+'% interval,':'The reported 95% confidence interval')+' was compared with zero and with a threshold of '+f(s)+u+(refRow?' ('+refRow.source+')':'')+', and the result was described by the range of thresholds for which each conclusion holds (the smallest supported equivalence bound and the largest threshold cleared), following Papadakis ('+PAPER_SHORT.replace('Papadakis, ','')+'); no test was performed against a threshold chosen after the result was seen. Calculations used the clinthresh web app (https://zpapadakis.github.io/clinthresh/; '+SOFT_DOI+').';
  }
  if(mode==='props'){
    if(RR){
