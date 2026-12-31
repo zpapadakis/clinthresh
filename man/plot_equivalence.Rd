@@ -4,13 +4,16 @@
 \alias{plot_equivalence}
 \title{Plot one or more intervals against equivalence bounds}
 \usage{
-plot_equivalence(..., xlab = "Difference (outcome units)")
+plot_equivalence(..., xlab = "Difference (outcome units)", show_p = TRUE)
 }
 \arguments{
 \item{...}{One or more objects from \code{\link[=tost_ci]{tost_ci()}} or \code{\link[=tost_se]{tost_se()}}, optionally
 named (names are used as row labels).}
 
 \item{xlab}{Label for the horizontal axis.}
+
+\item{show_p}{Show the TOST P value beside each pattern (default \code{TRUE}). Use
+\code{FALSE} when the threshold was not fixed before the results were seen.}
 }
 \value{
 A ggplot object.
@@ -22,7 +25,7 @@ its equivalence confidence interval (thick line), the equivalence region
 }
 \examples{
 if (requireNamespace("ggplot2", quietly = TRUE)) {
-  plot_equivalence(KANON = tost_ci(-6.8, 6.5, 8),
+  plot_equivalence(KANON = tost_ci(-6.8, 6.5, 8, estimate = -0.2),
                    RESTORE = tost_ci(-0.9, 0.2, 1.8))
 }
 }

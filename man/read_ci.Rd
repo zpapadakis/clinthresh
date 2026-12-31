@@ -11,7 +11,8 @@ read_ci(
   threshold = NULL,
   higher_is_better = TRUE,
   level = 0.95,
-  df = Inf
+  df = Inf,
+  decimals = NULL
 )
 }
 \arguments{
@@ -30,6 +31,8 @@ difference is new minus standard and higher values favor the new option.}
 
 \item{df}{Degrees of freedom, used only when \code{level} is not 0.95. \code{Inf}
 (default) uses the normal distribution.}
+
+\item{decimals}{Number of decimals the paper prints (see \code{\link[=tost_ci]{tost_ci()}}).}
 }
 \value{
 An object of class \code{clinthresh_read} with the elements \code{estimate},

@@ -7,14 +7,16 @@
 #' @param ... One or more objects from [tost_ci()] or [tost_se()], optionally
 #'   named (names are used as row labels).
 #' @param xlab Label for the horizontal axis.
+#' @param show_p Show the TOST P value beside each pattern (default `TRUE`). Use
+#'   `FALSE` when the threshold was not fixed before the results were seen.
 #' @return A ggplot object.
 #' @examples
 #' if (requireNamespace("ggplot2", quietly = TRUE)) {
-#'   plot_equivalence(KANON = tost_ci(-6.8, 6.5, 8),
+#'   plot_equivalence(KANON = tost_ci(-6.8, 6.5, 8, estimate = -0.2),
 #'                    RESTORE = tost_ci(-0.9, 0.2, 1.8))
 #' }
 #' @export
-plot_equivalence <- function(..., xlab = "Difference (outcome units)") {
+plot_equivalence <- function(..., xlab = "Difference (outcome units)", show_p = TRUE) {
   if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Install ggplot2 to draw plots.", call. = FALSE)
   xs <- list(...)
   if (length(xs) == 1 && is.list(xs[[1]]) && !inherits(xs[[1]], "clinthresh_tost")) xs <- xs[[1]]
@@ -33,7 +35,7 @@ plot_equivalence <- function(..., xlab = "Difference (outcome units)") {
     pattern = vapply(xs, `[[`, character(1), "pattern"),
     ptost = vapply(xs, function(x) p_eq(x$p_tost), character(1)))
   d$y <- as.numeric(d$label)
-  d$txt <- paste0(d$pattern, "; TOST ", d$ptost)
+  d$txt <- if (show_p) paste0(d$pattern, "; TOST ", d$ptost) else d$pattern
   ggplot2::ggplot(d) +
     ggplot2::geom_rect(ggplot2::aes(xmin = blo, xmax = bhi, ymin = y - 0.35, ymax = y + 0.35),
                        fill = "grey88") +

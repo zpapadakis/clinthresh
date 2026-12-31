@@ -94,7 +94,7 @@ a{color:var(--accent)}
 <p class="note" style="margin:8px 0 0">Enter a difference (no effect = 0). Do not enter odds, risk or hazard ratios (no effect = 1) as they are; use their natural logs.</p>
 <div class="row"><div><label for="i_lo">Lower CI limit</label><input id="i_lo" type="number" step="any" value="-6.8"></div>
 <div><label for="i_hi">Upper CI limit</label><input id="i_hi" type="number" step="any" value="6.5"></div></div>
-<label for="i_est">Point estimate (optional; blank uses the CI midpoint)</label><input id="i_est" type="number" step="any">
+<label for="i_est">Point estimate (optional; blank uses the CI midpoint)</label><input id="i_est" type="number" step="any" value="-0.2" data-ex="-0.2">
 <div class="row"><div><label for="i_lvl">Reported CI level</label><select id="i_lvl"><option value="0.95">95%</option><option value="0.90">90%</option><option value="0.99">99%</option></select></div>
 <div><label for="i_df">Degrees of freedom (optional)</label><input id="i_df" type="number" step="1" min="1" placeholder="normal"></div></div>
 </div>
@@ -106,7 +106,7 @@ a{color:var(--accent)}
 <label>Variances</label><div class="radio"><label><input type="radio" name="g_var" value="welch" checked> Unequal (Welch, recommended)</label><label><input type="radio" name="g_var" value="pooled"> Equal (pooled)</label></div>
 </div>
 <div id="m_paired" hidden>
-<div class="row"><div><label for="pd_m">Mean difference</label><input id="pd_m" type="number" step="any" value="0.23"></div><div><label for="pd_s">SD of the differences</label><input id="pd_s" type="number" step="any" value="3.26"></div></div>
+<div class="row"><div><label for="pd_m">Mean difference</label><input id="pd_m" type="number" step="any" value="0.17"></div><div><label for="pd_s">SD of the differences</label><input id="pd_s" type="number" step="any" value="3.26"></div></div>
 <label for="pd_n">Number of participants (pairs)</label><input id="pd_n" type="number" step="1" value="40">
 </div>
 <div id="m_props" hidden>
@@ -185,7 +185,7 @@ a{color:var(--accent)}
 <div class="row"><div><label for="p_m">Smallest difference that matters</label><input id="p_m" type="number" step="any" value="8" min="0"></div>
 <div><label for="p_sd">SD (of differences if paired)</label><input id="p_sd" type="number" step="any" value="20" min="0"></div></div>
 <div class="row"><div><label for="p_true">Expected true difference</label><input id="p_true" type="number" step="any" value="0"></div>
-<div><label for="p_pow">Power</label><select id="p_pow"><option>0.80</option><option>0.85</option><option selected>0.90</option><option>0.95</option></select></div></div>
+<div><label for="p_pow">Power</label><select id="p_pow"><option selected>0.80</option><option>0.85</option><option>0.90</option><option>0.95</option></select></div></div>
 <p class="note" id="p_truenote" hidden style="margin:6px 0 0">Expected true difference: positive if the new option is truly better, negative if it is truly worse.</p>
 <label for="p_alpha">Alpha</label><select id="p_alpha"><option value="0.025" selected>0.025 per one-sided test (matches a 95% CI; CONSORT)</option><option value="0.05">0.05 per one-sided test (matches a 90% CI; bioequivalence)</option></select>
 <label for="p_drop">Expected dropout (%)</label><input id="p_drop" type="number" step="1" value="10" min="0" max="80">
@@ -203,7 +203,7 @@ a{color:var(--accent)}
 <section class="tab" id="perf">
 <div class="grid">
 <div class="card">
-<div class="row"><div><label for="t_sd">Between-athlete SD</label><input id="t_sd" type="number" step="any" value="7.85" min="0"></div>
+<div class="row"><div><label for="t_sd">Between-athlete SD</label><input id="t_sd" type="number" step="any" value="7.84" min="0"></div>
 <div><label for="t_icc">Test-retest ICC</label><input id="t_icc" type="number" step="0.01" value="0.90" min="0" max="1"></div></div>
 <div class="row"><div><label for="t_f">SWC factor</label><input id="t_f" type="number" step="0.1" value="0.2" min="0"></div>
 <div><label for="t_lvl">MDC confidence</label><select id="t_lvl"><option value="0.95">95%</option><option value="0.90">90%</option></select></div></div>
@@ -241,7 +241,7 @@ a{color:var(--accent)}
 <h3 style="font-size:1.05rem">Reading mode and planning mode</h3>
 <p class="note">Tests against a threshold keep their error rate only if the threshold was fixed before the data were seen, as in a trial protocol. Use planning mode for that. When you read a published trial, you see the result first, so reading mode gives no P value against your threshold. It reports the pattern of the 95% CI against your threshold and the range of thresholds for which each conclusion holds: equivalence for any bound at least as wide as the larger absolute limit, importance for any threshold up to the limit nearest zero, and non-inferiority for any margin beyond the unfavorable limit. Write your threshold down, with its source and level (within-patient or between-group), before you open the results.</p>
 <h3 style="font-size:1.05rem">Cite</h3>
-<p id="citetext">Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication.<br>Software: Papadakis Z. clinthresh: clinical thresholds and equivalence tests (R package and web app). Zenodo. <a href="https://doi.org/10.5281/zenodo.24022248">https://doi.org/10.5281/zenodo.24022248</a></p>
+<p id="citetext">Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication.<br>Software: Papadakis Z. clinthresh: clinical thresholds, equivalence tests and replicability tools for sports medicine research. R package version 0.2.4. 2026. <a href="https://doi.org/10.5281/zenodo.24022248">https://doi.org/10.5281/zenodo.24022248</a></p>
 <p>R package, source code and the threshold table: <a href="https://github.com/zpapadakis/clinthresh">github.com/zpapadakis/clinthresh</a>. Worked examples from the review: <a href="https://doi.org/10.17605/OSF.IO/ZQM24">doi.org/10.17605/OSF.IO/ZQM24</a>.</p>
 <h3 style="font-size:1.05rem" id="references">References</h3>
 <p class="note">Each entry starts with the part of the app that it supports. The source and DOI of each published threshold are in the threshold table tab.</p>
@@ -260,9 +260,10 @@ a{color:var(--accent)}
 <li><strong>Minimal detectable change, and how it differs from minimal important change.</strong> de Vet HCW, Terwee CB, Ostelo RW, Beckerman H, Knol DL, Bouter LM. Minimal changes in health status questionnaires: distinction between minimally detectable change and minimally important change. Health Qual Life Outcomes. 2006;4:54. <a href="https://doi.org/10.1186/1477-7525-4-54" target="_blank" rel="noopener">https://doi.org/10.1186/1477-7525-4-54</a></li>
 <li><strong>Small-telescopes bound for replication studies.</strong> Simonsohn U. Small telescopes: detectability and the evaluation of replication results. Psychol Sci. 2015;26(5):559–69. <a href="https://doi.org/10.1177/0956797614567341" target="_blank" rel="noopener">https://doi.org/10.1177/0956797614567341</a></li>
 <li><strong>Why a non-significant result is not read as “no difference”.</strong> Altman DG, Bland JM. Absence of evidence is not evidence of absence. BMJ. 1995;311(7003):485. <a href="https://doi.org/10.1136/bmj.311.7003.485" target="_blank" rel="noopener">https://doi.org/10.1136/bmj.311.7003.485</a></li>
+<li><strong>Why replication tools are included: replicability in sports and exercise science.</strong> Murphy J, Caldwell AR, Mesquida C, Ladell AJM, Encarnación-Martínez A, Tual A, et al. Estimating the replicability of sports and exercise science research. Sports Med. 2025;55(10):2659–79. <a href="https://doi.org/10.1007/s40279-025-02201-w" target="_blank" rel="noopener">https://doi.org/10.1007/s40279-025-02201-w</a></li>
 </ol>
 <h4 style="margin:14px 0 4px;font-size:.95rem">Studies used as worked examples</h4>
-<ol class="refs" start="14">
+<ol class="refs" start="15">
 <li><strong>Example 1.</strong> Lamo-Espinosa JM, Mariscal G, Gómez-Álvarez J, San-Julián M. Efficacy and safety of arthroscopy in femoroacetabular impingement syndrome: a systematic review and meta-analysis of randomized clinical trials. Sci Rep. 2025;15(1):7775. <a href="https://doi.org/10.1038/s41598-025-91788-1" target="_blank" rel="noopener">https://doi.org/10.1038/s41598-025-91788-1</a></li>
 <li><strong>Example 2.</strong> Pringels L, Capelleman R, Van den Abeele A, Burssens A, Planckaert G, Wezenbeek E, et al. Effectiveness of reducing tendon compression in the rehabilitation of insertional Achilles tendinopathy: a randomised clinical trial. Br J Sports Med. 2025;59(9):640–50. <a href="https://doi.org/10.1136/bjsports-2024-109138" target="_blank" rel="noopener">https://doi.org/10.1136/bjsports-2024-109138</a></li>
 <li><strong>Examples 3 and 7.</strong> Bensa A, Fattini Fellini G, Boffa A, Grassi A, Samuelsson K, Filardo G. Platelet-rich plasma accelerates the return to sport in athletes with acute muscle injuries: a systematic review and statistical fragility index-based meta-analysis of randomized controlled trials. Sports Med Open. 2026;12(1):55. <a href="https://doi.org/10.1186/s40798-026-01017-w" target="_blank" rel="noopener">https://doi.org/10.1186/s40798-026-01017-w</a></li>
@@ -271,6 +272,8 @@ a{color:var(--accent)}
 <li><strong>Example 5, non-inferiority margin.</strong> Westin O, Sjögren T, Svedman S, Horvath A, Hamrin Senorski E, Samuelsson K, et al. Treatment of acute Achilles tendon rupture – a multicentre, non-inferiority analysis. BMC Musculoskelet Disord. 2020;21(1):358. Correction: 2021;22(1):193. <a href="https://doi.org/10.1186/s12891-020-03320-3" target="_blank" rel="noopener">https://doi.org/10.1186/s12891-020-03320-3</a></li>
 <li><strong>Example 6.</strong> Hamilton B, Tol JL, Almusa E, Boukarroum S, Eirale C, Farooq A, et al. Platelet-rich plasma does not enhance return to play in hamstring injuries: a randomised controlled trial. Br J Sports Med. 2015;49(14):943–50. <a href="https://doi.org/10.1136/bjsports-2015-094603" target="_blank" rel="noopener">https://doi.org/10.1136/bjsports-2015-094603</a></li>
 <li><strong>Personal observations (chronic kidney disease).</strong> Papadakis Z, Grandjean PW, Forsse JS. Effects of acute exercise on cardiac autonomic response and recovery in non-dialysis chronic kidney disease patients. Res Q Exerc Sport. 2023;94(3):812–25. <a href="https://doi.org/10.1080/02701367.2022.2057401" target="_blank" rel="noopener">https://doi.org/10.1080/02701367.2022.2057401</a></li>
+<li><strong>Small-telescopes example: the original caffeine study.</strong> Bloms LP, Fitzgerald JS, Short MW, Whitehead JR. The effects of caffeine on vertical jump height and execution in collegiate athletes. J Strength Cond Res. 2016;30(7):1855–61. <a href="https://doi.org/10.1519/JSC.0000000000001280" target="_blank" rel="noopener">https://doi.org/10.1519/JSC.0000000000001280</a></li>
+<li><strong>Opening values for a paired design and for the SWC (squat jump, caffeine minus placebo).</strong> Papadakis Z, Murphy J. Is the ergogenic effect of caffeine on vertical jump height replicable? A preregistered randomized crossover replication in collegiate athletes. Nutrients. 2026;18(24):4189. <a href="https://doi.org/10.3390/nu18244189" target="_blank" rel="noopener">https://doi.org/10.3390/nu18244189</a></li>
 </ol>
 <p class="note" style="margin-top:16px">Free and open source (MIT license). The calculations are a JavaScript port of the clinthresh R package and were checked against it and against the TOSTER R package (same P values to four significant figures for the published examples in the review and for the means, paired and proportion inputs). The author developed this app and the R package with the help of an AI assistant (Claude, Anthropic), tested them and is responsible for them. Report errors or suggest thresholds through the GitHub repository.</p>
 </div>
@@ -470,7 +473,7 @@ function estCheck(estId, loId, hiId){
  var est = num(estId), lo = num(loId), hi = num(hiId), half = (hi-lo)/2;
  if(!isFinite(est)) return '';
  if(est < lo || est > hi) return 'outside';
- var dec = Math.max.apply(null, [loId, hiId].map(function(id){ return ($(id).value.split('.')[1]||'').length; }));
+ var dec = Math.max.apply(null, [loId, hiId, estId].map(function(id){ return ($(id).value.split('.')[1]||'').length; }));
  var unit = Math.pow(10,-dec), off = Math.abs(est-(lo+hi)/2);
  if(lo>0 && off > 1.01*unit && Math.abs(est-Math.sqrt(lo*hi)) <= Math.max(unit, 0.1*off)) return 'ratio';
  return off > Math.max(0.15*half, Math.min(0.5*half, unit)) + 1e-9 ? 'offcenter' : '';
@@ -584,7 +587,7 @@ function loadPreset(){
  document.querySelectorAll('#interpret input').forEach(function(e){ delete e.dataset.bad; });
  $('i_mode').value=P.mode; LASTMODE=P.mode;
  document.querySelector('input[name="i_src"][value="own"]').checked=true;
- if(P.mode==='ci'){ $('i_lo').value=P.lo; $('i_hi').value=P.hi; $('i_est').value=(P.est===undefined?'':P.est); $('i_lvl').value='0.95'; $('i_df').value=''; }
+ if(P.mode==='ci'){ $('i_lo').value=P.lo; $('i_hi').value=P.hi; $('i_est').value=(P.est===undefined?'':P.est); $('i_est').dataset.ex=$('i_est').value; $('i_lvl').value='0.95'; $('i_df').value=''; }
  if(P.mode==='props'){ $('x1').value=P.x1; $('n1').value=P.n1; $('x2').value=P.x2; $('n2').value=P.n2; }
  if(P.mode==='paired'){ $('pd_m').value=P.md; $('pd_s').value=P.sd; $('pd_n').value=P.n; }
  $('i_sesoi').value=P.s; $('i_units').value=P.units; $('i_alpha').value='0.025';
@@ -851,6 +854,8 @@ refTable();
 PRESETS.forEach(function(P,i){ var o=document.createElement('option'); o.value=i; o.textContent=P.label; $('i_preset').appendChild(o); });
 $('i_citeref').textContent=PAPER_REF;
 $('i_preset').addEventListener('change', loadPreset);
+// The estimate of an example must not stay behind when someone types their own limits
+['i_lo','i_hi'].forEach(function(id){ $(id).addEventListener('input', function(){ var e=$('i_est'); if(e.dataset.ex && e.value===e.dataset.ex){ e.value=''; e.dataset.ex=''; } }); });
 // Once the numbers of a worked example are edited, its note no longer describes them.
 $('interpret').addEventListener('input', function(e){ if(e.target.closest('#m_ci,#m_means,#m_paired,#m_props,#m_raw') || e.target.id==='i_mode'){ $('i_preset').value=''; $('i_presetnote').textContent=''; } });
 // A threshold from the table brings its own units.

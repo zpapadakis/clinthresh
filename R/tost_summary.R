@@ -14,7 +14,9 @@
 #' @references Welch BL (1947). Biometrika 34:28-35. \doi{10.1093/biomet/34.1-2.28}
 #' @examples
 #' tost_means(10, 5, 30, 8, 7, 25, sesoi = 5)
-#' tost_means(0.23, 3.26, 40, sesoi = 1.57, paired = TRUE)
+#' # Caffeine minus placebo, squat jump height in cm (Papadakis and Murphy 2026,
+#' # doi:10.3390/nu18244189); 1.57 cm is 0.2 of the placebo SD, an illustrative bound
+#' tost_means(0.17, 3.26, 40, sesoi = 1.57, paired = TRUE)
 #' @export
 tost_means <- function(m1, sd1, n1, m2 = NULL, sd2 = NULL, n2 = NULL, sesoi,
                        alpha = 0.025, welch = TRUE, paired = FALSE) {

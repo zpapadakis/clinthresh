@@ -11,7 +11,8 @@ tost_ci(
   estimate = NULL,
   level = 0.95,
   alpha = 0.025,
-  df = Inf
+  df = Inf,
+  decimals = NULL
 )
 }
 \arguments{
@@ -35,6 +36,11 @@ defaults.}
 
 \item{df}{Degrees of freedom. \code{Inf} (default) uses the normal distribution;
 supply the trial's degrees of freedom for a t-based approximation.}
+
+\item{decimals}{Number of decimals the paper prints, used only to allow for
+rounding when the estimate is checked against the interval. \code{NULL}
+(default) takes the most decimals found in the limits and the estimate. R
+drops trailing zeros, so give it if all numbers end in zero (1.0, 3.0).}
 }
 \value{
 An object of class \code{clinthresh_tost}: a list with the estimate,

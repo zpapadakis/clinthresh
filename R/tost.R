@@ -20,6 +20,10 @@
 #'   defaults.
 #' @param df Degrees of freedom. `Inf` (default) uses the normal distribution;
 #'   supply the trial's degrees of freedom for a t-based approximation.
+#' @param decimals Number of decimals the paper prints, used only to allow for
+#'   rounding when the estimate is checked against the interval. `NULL`
+#'   (default) takes the most decimals found in the limits and the estimate. R
+#'   drops trailing zeros, so give it if all numbers end in zero (1.0, 3.0).
 #' @details
 #' The estimate is checked against the interval. An estimate outside the
 #' interval is an error. An estimate far from the middle gives a warning: the
@@ -54,7 +58,7 @@
 #' tost_ci(lower = -6.8, upper = 6.5, sesoi = 8, estimate = -0.2)
 #' @export
 tost_ci <- function(lower, upper, sesoi, estimate = NULL, level = 0.95,
-                    alpha = 0.025, df = Inf) {
+                    alpha = 0.025, df = Inf, decimals = NULL) {
   check_num(lower, "lower"); check_num(upper, "upper")
   if (upper <= lower) stop("`upper` must be greater than `lower`.", call. = FALSE)
   bounds <- make_bounds(sesoi)
@@ -62,7 +66,7 @@ tost_ci <- function(lower, upper, sesoi, estimate = NULL, level = 0.95,
   if (!is.numeric(alpha) || alpha <= 0 || alpha >= 0.5) stop("`alpha` must be between 0 and 0.5.", call. = FALSE)
   crit <- if (is.finite(df)) stats::qt(1 - (1 - level) / 2, df) else stats::qnorm(1 - (1 - level) / 2)
   se <- (upper - lower) / (2 * crit)
-  uneven <- check_estimate(estimate, lower, upper)
+  uneven <- check_estimate(estimate, lower, upper, decimals)
   est <- if (is.null(estimate)) (lower + upper) / 2 else estimate
   tost_core(est, se, bounds, alpha, df, ci_reported = c(lower, upper), level = level,
             ci_eq = rescale_ci(est, se, lower, upper, level, 1 - 2 * alpha, df, uneven),
@@ -70,15 +74,20 @@ tost_ci <- function(lower, upper, sesoi, estimate = NULL, level = 0.95,
 }
 
 # TRUE if the estimate does not sit near the middle of the interval (with a warning); an error if it is outside.
-# Tolerance as in the web app: 15% of the half-width or one unit in the last decimal place of the limits,
-# whichever is larger (never more than half of the half-width).
-check_estimate <- function(estimate, lower, upper) {
+# Tolerance as in the web app: 15% of the half-width or one unit in the last decimal place of the limits or
+# the estimate, whichever is larger (never more than half of the half-width).
+check_estimate <- function(estimate, lower, upper, decimals = NULL) {
   if (is.null(estimate)) return(FALSE)
   check_num(estimate, "estimate")
   if (estimate < lower || estimate > upper)
     stop("`estimate` is outside the confidence interval. Check the numbers, or leave `estimate` out.", call. = FALSE)
   half <- (upper - lower) / 2
-  dec <- max(nchar(sub("^[^.]*\\.?", "", format(c(lower, upper), digits = 15, scientific = FALSE, trim = TRUE))))
+  if (is.null(decimals)) {
+    x <- vapply(c(lower, upper, estimate), format, "", digits = 15, scientific = FALSE, trim = TRUE)
+    dec <- max(nchar(sub("^[^.]*\\.?", "", x)))
+  } else {
+    check_count(decimals, "decimals"); dec <- decimals
+  }
   unit <- 10^-dec
   off <- abs(estimate - (lower + upper) / 2)
   if (lower > 0 && off > 1.01 * unit && abs(estimate - sqrt(lower * upper)) <= max(unit, 0.1 * off)) {
@@ -109,7 +118,9 @@ rescale_ci <- function(est, se, lower, upper, level, new_level, df = Inf, uneven
 #' @param se Standard error of the estimate.
 #' @return An object of class `clinthresh_tost` (see [tost_ci()]).
 #' @examples
-#' tost_se(estimate = 0.23, se = 0.52, sesoi = 1.57, df = 39)
+#' # Caffeine minus placebo, squat jump height in cm (Papadakis and Murphy 2026,
+#' # doi:10.3390/nu18244189); 1.57 cm is 0.2 of the placebo SD, an illustrative bound
+#' tost_se(estimate = 0.17, se = 0.52, sesoi = 1.57, df = 39)
 #' @export
 tost_se <- function(estimate, se, sesoi, alpha = 0.025, df = Inf) {
   check_num(estimate, "estimate"); check_num(se, "se")

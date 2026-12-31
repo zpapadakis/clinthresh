@@ -23,7 +23,7 @@ equal to a fraction (by default 0.2) of the between-subject standard
 deviation. It is mostly used for performance tests in athletes.
 }
 \examples{
-swc(sd = 7.85)          # 1.57
+swc(sd = 7.84)          # 1.57 cm, squat jump (doi:10.3390/nu18244189)
 swc(c(30, 34, 41, 38, 29, 45))
 }
 \references{

@@ -11,7 +11,7 @@
 #' @return The smallest worthwhile change in the units of `x`.
 #' @references Hopkins WG (2000). Sports Med 30:1-15. \doi{10.2165/00007256-200030010-00001}
 #' @examples
-#' swc(sd = 7.85)          # 1.57
+#' swc(sd = 7.84)          # 1.57 cm, squat jump (doi:10.3390/nu18244189)
 #' swc(c(30, 34, 41, 38, 29, 45))
 #' @export
 swc <- function(x = NULL, sd = NULL, factor = 0.2) {
@@ -107,6 +107,10 @@ small_telescope <- function(n, type = c("two.sample", "paired", "one.sample"), a
 power_equivalence <- function(n, sesoi, sd, true_diff = 0, alpha = 0.025,
                               design = c("two.sample", "paired")) {
   design <- match.arg(design)
+  check_num(n, "n"); if (n < 2) stop("`n` must be at least 2.", call. = FALSE)
+  check_pos(sesoi, "sesoi"); check_pos(sd, "sd"); check_num(true_diff, "true_diff")
+  if (!is.numeric(alpha) || length(alpha) != 1 || !is.finite(alpha) || alpha <= 0 || alpha >= 0.5)
+    stop("`alpha` must be between 0 and 0.5.", call. = FALSE)
   se <- if (design == "two.sample") sd * sqrt(2 / n) else sd / sqrt(n)
   df <- if (design == "two.sample") 2 * n - 2 else n - 1
   tc <- stats::qt(1 - alpha, df)
@@ -127,7 +131,7 @@ power_equivalence <- function(n, sesoi, sd, true_diff = 0, alpha = 0.025,
 #'   \doi{10.1177/1948550617697177}
 #' @examples
 #' n_equivalence(sesoi = 8, sd = 20)                 # KOOS-type outcome
-#' n_equivalence(sesoi = 1.57, sd = 3.3, design = "paired")
+#' n_equivalence(sesoi = 1.57, sd = 3.26, design = "paired")   # squat jump, cm
 #' @export
 n_equivalence <- function(sesoi, sd, true_diff = 0, alpha = 0.025, power = 0.80,
                           design = c("two.sample", "paired")) {
@@ -175,24 +179,40 @@ n_noninferiority <- function(margin, sd, true_diff = 0, alpha = 0.025, power = 0
 #' Individual thresholds such as the MCID or PASS should be reported as the
 #' proportion of patients who reach them, not compared with a group mean.
 #'
-#' @param change Numeric vector of individual change scores (or final scores
-#'   for PASS).
-#' @param threshold The threshold.
-#' @param higher_is_better Logical; if `FALSE`, a reduction counts as
-#'   improvement (for example pain scores).
+#' @param change Numeric vector of individual change scores (follow-up minus
+#'   baseline), or of final scores with `type = "final"`.
+#' @param threshold The threshold. With change scores where lower is better,
+#'   its sign is ignored (2 and -2 both mean a fall of 2 or more).
+#' @param higher_is_better Logical; `FALSE` for scales where lower scores are
+#'   better (for example pain).
 #' @param level Confidence level for the Wilson interval (default 0.95).
+#' @param type `"change"` (default) for change scores against an MCID, or
+#'   `"final"` for scores at follow-up against a PASS. It matters when lower is
+#'   better: a responder has a change of `-threshold` or lower, or a final
+#'   score of `threshold` or lower.
 #' @return A data frame with n, number of responders, proportion and Wilson
 #'   confidence interval.
 #' @references Wilson EB (1927). J Am Stat Assoc 22:209-12.
 #'   \doi{10.1080/01621459.1927.10502953}
 #' @examples
 #' set.seed(1); proportion_reaching(rnorm(60, 10, 12), threshold = 11.5)
+#' # Final pain scores against a PASS of 3 or less: 4 of 6 patients
+#' proportion_reaching(c(1, 2, 2, 3, 4, 6), threshold = 3,
+#'                     higher_is_better = FALSE, type = "final")
 #' @export
-proportion_reaching <- function(change, threshold, higher_is_better = TRUE, level = 0.95) {
+proportion_reaching <- function(change, threshold, higher_is_better = TRUE, level = 0.95,
+                                type = c("change", "final")) {
+  type <- match.arg(type)
+  check_num(threshold, "threshold"); check_level(level)
   change <- stats::na.omit(change)
-  hit <- if (higher_is_better) change >= threshold else change <= -abs(threshold)
   n <- length(change)
   if (n == 0) stop("`change` has no values.", call. = FALSE)
+  if (type == "change" && !higher_is_better && all(change >= 0) && any(change > 0))
+    warning("No value is negative, so nobody improved if these are change scores (follow-up minus baseline). ",
+            "For final scores, use `type = \"final\"`.", call. = FALSE)
+  hit <- if (higher_is_better) change >= threshold
+    else if (type == "final") change <= threshold
+    else change <= -abs(threshold)
   k <- sum(hit); p <- k / n
   z <- stats::qnorm(1 - (1 - level) / 2)
   centre <- (p + z^2 / (2 * n)) / (1 + z^2 / n)

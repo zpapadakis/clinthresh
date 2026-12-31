@@ -1,5 +1,5 @@
 test_that("swc, sem and mdc are correct", {
-  expect_equal(swc(sd = 7.85), 1.57)
+  expect_equal(swc(sd = 7.84), 1.568)
   expect_equal(swc(c(1, 2, 3, 4)), 0.2 * sd(1:4))
   expect_equal(sem_icc(20, 0.91), 6)
   expect_equal(mdc(sem = 1), qnorm(0.975) * sqrt(2))

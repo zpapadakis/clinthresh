@@ -7,6 +7,10 @@
 * Functions check their inputs (degrees of freedom, SDs, group sizes, events, ICC). `read_ci()` gains `df`.
 * The review is cited as accepted for publication.
 * New reference list with DOIs in the README and in the web app ("How to read · Cite · References"): the source of each calculation and of each worked example. Help pages give DOIs, and the LEFS row of `mcid_reference` now has one.
+* `proportion_reaching()` gains `type = "final"` for scores at follow-up (PASS). Before, final scores on a scale where lower is better were read as change scores and gave no responders; that input now gives a warning unless `type` is set.
+* Shiny app: reading mode no longer shows a TOST P value in the plot (`plot_equivalence()` gains `show_p`).
+* The web app and the package both plan with 80% power by default (the web app used 90%).
+* The check of the estimate against the interval also counts the decimals of the estimate, and `tost_ci()` and `read_ci()` gain `decimals` for numbers with trailing zeros. `power_equivalence()` checks its inputs.
 * Removed the unused software paper draft (`paper/`).
 * The KANON trial is shown as early minus optional reconstruction (-0.2, 95% CI -6.8 to 6.5) in every example; the help pages of `tost_ci()`, `report_sentence()` and `plot_equivalence()` used the opposite direction. Conclusions are unchanged.
 

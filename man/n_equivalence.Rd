@@ -38,7 +38,7 @@ around an effect reported in an earlier small study.
 }
 \examples{
 n_equivalence(sesoi = 8, sd = 20)                 # KOOS-type outcome
-n_equivalence(sesoi = 1.57, sd = 3.3, design = "paired")
+n_equivalence(sesoi = 1.57, sd = 3.26, design = "paired")   # squat jump, cm
 }
 \references{
 Lakens D (2017). Soc Psychol Personal Sci 8:355-62.

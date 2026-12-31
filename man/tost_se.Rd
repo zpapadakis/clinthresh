@@ -31,5 +31,7 @@ An object of class \code{clinthresh_tost} (see \code{\link[=tost_ci]{tost_ci()}}
 Equivalence test (TOST) from an estimate and its standard error
 }
 \examples{
-tost_se(estimate = 0.23, se = 0.52, sesoi = 1.57, df = 39)
+# Caffeine minus placebo, squat jump height in cm (Papadakis and Murphy 2026,
+# doi:10.3390/nu18244189); 1.57 cm is 0.2 of the placebo SD, an illustrative bound
+tost_se(estimate = 0.17, se = 0.52, sesoi = 1.57, df = 39)
 }

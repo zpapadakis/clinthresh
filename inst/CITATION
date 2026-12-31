@@ -3,9 +3,9 @@ bibentry(
   title = "Statistically Significant, Clinically Meaningful, or Neither? Clinical Thresholds and Equivalence Testing in Sports Medicine Rehabilitation",
   author = person("Zacharias", "Papadakis"),
   journal = "Current Physical Medicine and Rehabilitation Reports",
-  year = "2026",
+  year = "2027",
   note = "Accepted for publication",
-  textVersion = "Papadakis Z. Statistically significant, clinically meaningful, or neither? clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication."
+  textVersion = "Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication."
 )
 bibentry(
   bibtype = "Manual",

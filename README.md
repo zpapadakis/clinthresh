@@ -43,7 +43,7 @@ Tests against a threshold keep their error rate only when the threshold was fixe
 
 ## Example: a "negative" ACL trial that is really informative
 
-The KANON trial found a 2-year KOOS4 difference of -0.2 points (early minus optional reconstruction; 95% CI -6.8 to 6.5; P = 0.96). The paper prints the same result as optional minus early: 0.2 (-6.5 to 6.8). Is that "no evidence of a difference" or "evidence of no important difference"?
+The KANON trial found a 2-year KOOS4 difference of -0.2 points (early minus optional reconstruction; 95% CI -6.8 to 6.5; P = 0.96). The paper prints the same result as optional minus early: 0.2 (-6.5 to 6.8). Its P value is adjusted for baseline; recalculated from the rounded interval it is 0.95. Is that "no evidence of a difference" or "evidence of no important difference"?
 
 ```r
 library(clinthresh)
@@ -65,6 +65,8 @@ tost_ci(lower = -6.8, upper = 6.5, sesoi = 10, estimate = -0.2)  # only for a bo
 n_equivalence(sesoi = 8, sd = 20)          # 133 per group for 80% power (alpha = 0.025 per side)
 small_telescope(25, type = "paired", sd = 3.26)   # bound for replicating a 25-athlete crossover: 1.04 cm
 ```
+
+The last line uses the caffeine and squat jump study of Bloms et al. (25 athletes) and the SD of the paired differences in its replication (3.26 cm; references 23 and 24).
 
 ## The five patterns
 
@@ -92,7 +94,7 @@ If you use the package or the app, please cite both the review and the software:
 citation("clinthresh")
 ```
 
-Papadakis Z. Statistically significant, clinically meaningful, or neither? clinical thresholds and equivalence testing in sports medicine rehabilitation. *Curr Phys Med Rehabil Rep*. Accepted for publication.
+Papadakis Z. Statistically significant, clinically meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine rehabilitation. *Curr Phys Med Rehabil Rep*. Accepted for publication.
 
 Papadakis Z. clinthresh: clinical thresholds, equivalence tests and replicability tools for sports medicine research. R package version 0.2.4. 2026. https://doi.org/10.5281/zenodo.24022248
 
@@ -119,17 +121,20 @@ Each entry starts with the part of the package or app that it supports.
 11. **Minimal detectable change, and how it differs from minimal important change.** de Vet HCW, Terwee CB, Ostelo RW, Beckerman H, Knol DL, Bouter LM. Minimal changes in health status questionnaires: distinction between minimally detectable change and minimally important change. Health Qual Life Outcomes. 2006;4:54. https://doi.org/10.1186/1477-7525-4-54
 12. **Small-telescopes bound for replication studies.** Simonsohn U. Small telescopes: detectability and the evaluation of replication results. Psychol Sci. 2015;26(5):559–69. https://doi.org/10.1177/0956797614567341
 13. **Why a non-significant result is not read as “no difference”.** Altman DG, Bland JM. Absence of evidence is not evidence of absence. BMJ. 1995;311(7003):485. https://doi.org/10.1136/bmj.311.7003.485
+14. **Why replication tools are included: replicability in sports and exercise science.** Murphy J, Caldwell AR, Mesquida C, Ladell AJM, Encarnación-Martínez A, Tual A, et al. Estimating the replicability of sports and exercise science research. Sports Med. 2025;55(10):2659–79. https://doi.org/10.1007/s40279-025-02201-w
 
 ### Studies used as worked examples
 
-14. **Example 1.** Lamo-Espinosa JM, Mariscal G, Gómez-Álvarez J, San-Julián M. Efficacy and safety of arthroscopy in femoroacetabular impingement syndrome: a systematic review and meta-analysis of randomized clinical trials. Sci Rep. 2025;15(1):7775. https://doi.org/10.1038/s41598-025-91788-1
-15. **Example 2.** Pringels L, Capelleman R, Van den Abeele A, Burssens A, Planckaert G, Wezenbeek E, et al. Effectiveness of reducing tendon compression in the rehabilitation of insertional Achilles tendinopathy: a randomised clinical trial. Br J Sports Med. 2025;59(9):640–50. https://doi.org/10.1136/bjsports-2024-109138
-16. **Examples 3 and 7.** Bensa A, Fattini Fellini G, Boffa A, Grassi A, Samuelsson K, Filardo G. Platelet-rich plasma accelerates the return to sport in athletes with acute muscle injuries: a systematic review and statistical fragility index-based meta-analysis of randomized controlled trials. Sports Med Open. 2026;12(1):55. https://doi.org/10.1186/s40798-026-01017-w
-17. **Example 4 (KANON).** Frobell RB, Roos EM, Roos HP, Ranstam J, Lohmander LS. A randomized trial of treatment for acute anterior cruciate ligament tears. N Engl J Med. 2010;363(4):331–42. https://doi.org/10.1056/NEJMoa0907797
-18. **Example 5 (UKSTAR).** Costa ML, Achten J, Marian IR, Dutton SJ, Lamb SE, Ollivere B, et al. Plaster cast versus functional brace for non-surgical treatment of Achilles tendon rupture (UKSTAR): a multicentre randomised controlled trial and economic evaluation. Lancet. 2020;395(10222):441–8. [https://doi.org/10.1016/S0140-6736(19)32942-3](https://doi.org/10.1016/S0140-6736%2819%2932942-3)
-19. **Example 5, non-inferiority margin.** Westin O, Sjögren T, Svedman S, Horvath A, Hamrin Senorski E, Samuelsson K, et al. Treatment of acute Achilles tendon rupture – a multicentre, non-inferiority analysis. BMC Musculoskelet Disord. 2020;21(1):358. Correction: 2021;22(1):193. https://doi.org/10.1186/s12891-020-03320-3
-20. **Example 6.** Hamilton B, Tol JL, Almusa E, Boukarroum S, Eirale C, Farooq A, et al. Platelet-rich plasma does not enhance return to play in hamstring injuries: a randomised controlled trial. Br J Sports Med. 2015;49(14):943–50. https://doi.org/10.1136/bjsports-2015-094603
-21. **Personal observations (chronic kidney disease).** Papadakis Z, Grandjean PW, Forsse JS. Effects of acute exercise on cardiac autonomic response and recovery in non-dialysis chronic kidney disease patients. Res Q Exerc Sport. 2023;94(3):812–25. https://doi.org/10.1080/02701367.2022.2057401
+15. **Example 1.** Lamo-Espinosa JM, Mariscal G, Gómez-Álvarez J, San-Julián M. Efficacy and safety of arthroscopy in femoroacetabular impingement syndrome: a systematic review and meta-analysis of randomized clinical trials. Sci Rep. 2025;15(1):7775. https://doi.org/10.1038/s41598-025-91788-1
+16. **Example 2.** Pringels L, Capelleman R, Van den Abeele A, Burssens A, Planckaert G, Wezenbeek E, et al. Effectiveness of reducing tendon compression in the rehabilitation of insertional Achilles tendinopathy: a randomised clinical trial. Br J Sports Med. 2025;59(9):640–50. https://doi.org/10.1136/bjsports-2024-109138
+17. **Examples 3 and 7.** Bensa A, Fattini Fellini G, Boffa A, Grassi A, Samuelsson K, Filardo G. Platelet-rich plasma accelerates the return to sport in athletes with acute muscle injuries: a systematic review and statistical fragility index-based meta-analysis of randomized controlled trials. Sports Med Open. 2026;12(1):55. https://doi.org/10.1186/s40798-026-01017-w
+18. **Example 4 (KANON).** Frobell RB, Roos EM, Roos HP, Ranstam J, Lohmander LS. A randomized trial of treatment for acute anterior cruciate ligament tears. N Engl J Med. 2010;363(4):331–42. https://doi.org/10.1056/NEJMoa0907797
+19. **Example 5 (UKSTAR).** Costa ML, Achten J, Marian IR, Dutton SJ, Lamb SE, Ollivere B, et al. Plaster cast versus functional brace for non-surgical treatment of Achilles tendon rupture (UKSTAR): a multicentre randomised controlled trial and economic evaluation. Lancet. 2020;395(10222):441–8. [https://doi.org/10.1016/S0140-6736(19)32942-3](https://doi.org/10.1016/S0140-6736%2819%2932942-3)
+20. **Example 5, non-inferiority margin.** Westin O, Sjögren T, Svedman S, Horvath A, Hamrin Senorski E, Samuelsson K, et al. Treatment of acute Achilles tendon rupture – a multicentre, non-inferiority analysis. BMC Musculoskelet Disord. 2020;21(1):358. Correction: 2021;22(1):193. https://doi.org/10.1186/s12891-020-03320-3
+21. **Example 6.** Hamilton B, Tol JL, Almusa E, Boukarroum S, Eirale C, Farooq A, et al. Platelet-rich plasma does not enhance return to play in hamstring injuries: a randomised controlled trial. Br J Sports Med. 2015;49(14):943–50. https://doi.org/10.1136/bjsports-2015-094603
+22. **Personal observations (chronic kidney disease).** Papadakis Z, Grandjean PW, Forsse JS. Effects of acute exercise on cardiac autonomic response and recovery in non-dialysis chronic kidney disease patients. Res Q Exerc Sport. 2023;94(3):812–25. https://doi.org/10.1080/02701367.2022.2057401
+23. **Small-telescopes example: the original caffeine study.** Bloms LP, Fitzgerald JS, Short MW, Whitehead JR. The effects of caffeine on vertical jump height and execution in collegiate athletes. J Strength Cond Res. 2016;30(7):1855–61. https://doi.org/10.1519/JSC.0000000000001280
+24. **Opening values for a paired design and for the SWC (squat jump, caffeine minus placebo).** Papadakis Z, Murphy J. Is the ergogenic effect of caffeine on vertical jump height replicable? A preregistered randomized crossover replication in collegiate athletes. Nutrients. 2026;18(24):4189. https://doi.org/10.3390/nu18244189
 
 The source and DOI of each published threshold are in the threshold table (`mcid_reference`).
 

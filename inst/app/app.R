@@ -15,11 +15,8 @@ ref$label <- paste0(ifelse(grepl("^Within", ref$level), "[within-patient] ",
                      ref$instrument, " - ", ref$subscale, ": ", ref$value, " ", ref$unit,
                     " (", sub(" [0-9]{4} .*", "", ref$source), ", ", ref$population, ")")
 
-cite_text <- paste(
-  "If this tool helped your work, please cite: Papadakis Z. Statistically significant, clinically",
-  "meaningful, or neither? Clinical thresholds and equivalence testing in sports medicine",
-  "rehabilitation. Curr Phys Med Rehabil Rep. Accepted for publication.",
-  "Software: Papadakis Z. clinthresh: clinical thresholds and equivalence tests (R package).")
+cite_text <- paste("If this tool helped your work, please cite both:",
+                   paste(vapply(utils::citation("clinthresh"), function(b) b$textVersion, ""), collapse = " "))
 
 fp <- function(p) if (is.na(p)) "not shown" else if (p < 0.001) "< 0.001" else if (p < 0.01) sprintf("%.3f", p) else sprintf("%.2f", p)
 
@@ -41,7 +38,7 @@ ui <- fluidPage(
           p("Enter a between-group difference (no effect = 0) and its confidence interval as reported in a paper. Do not enter odds, risk or hazard ratios (no effect = 1) as they are; use their natural logs."),
           numericInput("lo", "Lower confidence limit", -6.8),
           numericInput("hi", "Upper confidence limit", 6.5),
-          numericInput("est", "Point estimate (optional; blank = CI midpoint)", NA),
+          numericInput("est", "Point estimate (optional; blank = CI midpoint)", -0.2),
           selectInput("lvl", "Confidence level of the reported CI", c("95%" = 0.95, "90%" = 0.90, "99%" = 0.99)),
           numericInput("df", "Degrees of freedom (optional; blank = normal approximation)", NA),
           radioButtons("src", "Smallest change that matters to patients (threshold)",
@@ -77,7 +74,7 @@ ui <- fluidPage(
     tabPanel("Performance tests (SWC, MDC)",
       sidebarLayout(
         sidebarPanel(
-          numericInput("t_sd", "Spread of scores between athletes (SD)", 7.85, min = 0),
+          numericInput("t_sd", "Spread of scores between athletes (SD)", 7.84, min = 0),
           numericInput("t_icc", "Test-retest reliability (ICC)", 0.90, min = 0, max = 1, step = 0.01),
           numericInput("t_factor", "SWC factor (0.2 x SD is standard)", 0.2, min = 0, step = 0.1),
           selectInput("t_lvl", "MDC confidence", c("95%" = 0.95, "90%" = 0.90)),
@@ -110,6 +107,10 @@ ui <- fluidPage(
 ok <- function(x) length(x) == 1 && is.numeric(x) && is.finite(x)
 
 server <- function(input, output, session) {
+  # the estimate of the opening example must not stay behind when someone types their own limits
+  observeEvent(list(input$lo, input$hi), {
+    if (ok(input$est) && input$est == -0.2) updateNumericInput(session, "est", value = NA)
+  }, ignoreInit = TRUE, once = TRUE)
   thr <- reactive({
     if (input$src == "own") input$sesoi else ref$value_num[match(input$refrow, ref$label)]
   })
@@ -152,7 +153,7 @@ server <- function(input, output, session) {
     "Inconclusive" = "What it means: the study cannot tell. The result fits both no effect and an effect that matters. This is not evidence of no difference."))
   output$plot <- renderPlot({
     l <- list(res()); names(l) <- input$lab
-    plot_equivalence(l, xlab = paste0("Difference (", input$units, ")"))
+    plot_equivalence(l, xlab = paste0("Difference (", input$units, ")"), show_p = input$rmode == "plan")
   })
   output$tab <- renderTable({
     r <- res()

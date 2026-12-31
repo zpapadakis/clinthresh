@@ -7,8 +7,8 @@
 \title{clinthresh: clinical thresholds and equivalence tests for sports medicine research}
 \description{
 Read and design studies against thresholds of clinical importance rather
-than against zero. Start with \code{\link[=tost_ci]{tost_ci()}} for a published result,
-\code{\link[=n_equivalence]{n_equivalence()}} to plan a trial, \code{\link[=swc]{swc()}} and \code{\link[=mdc]{mdc()}} for performance
+than against zero. Start with \code{\link[=read_ci]{read_ci()}} for a published result,
+\code{\link[=tost_ci]{tost_ci()}} for a threshold fixed in advance, \code{\link[=n_equivalence]{n_equivalence()}} to plan a trial, \code{\link[=swc]{swc()}} and \code{\link[=mdc]{mdc()}} for performance
 tests, \link{mcid_reference} for published thresholds, and \code{\link[=run_app]{run_app()}} for the
 point-and-click version. Please cite with \code{citation("clinthresh")}.
 }

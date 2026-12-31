@@ -48,7 +48,7 @@ classify_ci <- function(lower, upper, sesoi, ci_eq = NULL) {
 #' @param digits Number of decimals.
 #' @return A character string.
 #' @examples
-#' report_sentence(tost_ci(-6.8, 6.5, sesoi = 8), units = "points")
+#' report_sentence(tost_ci(-6.8, 6.5, sesoi = 8, estimate = -0.2), units = "points")
 #' @export
 report_sentence <- function(x, units = "", digits = 2) {
   stopifnot(inherits(x, "clinthresh_tost"))

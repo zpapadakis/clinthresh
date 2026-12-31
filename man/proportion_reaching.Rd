@@ -4,18 +4,30 @@
 \alias{proportion_reaching}
 \title{Proportion of patients reaching an individual threshold}
 \usage{
-proportion_reaching(change, threshold, higher_is_better = TRUE, level = 0.95)
+proportion_reaching(
+  change,
+  threshold,
+  higher_is_better = TRUE,
+  level = 0.95,
+  type = c("change", "final")
+)
 }
 \arguments{
-\item{change}{Numeric vector of individual change scores (or final scores
-for PASS).}
+\item{change}{Numeric vector of individual change scores (follow-up minus
+baseline), or of final scores with \code{type = "final"}.}
 
-\item{threshold}{The threshold.}
+\item{threshold}{The threshold. With change scores where lower is better,
+its sign is ignored (2 and -2 both mean a fall of 2 or more).}
 
-\item{higher_is_better}{Logical; if \code{FALSE}, a reduction counts as
-improvement (for example pain scores).}
+\item{higher_is_better}{Logical; \code{FALSE} for scales where lower scores are
+better (for example pain).}
 
 \item{level}{Confidence level for the Wilson interval (default 0.95).}
+
+\item{type}{\code{"change"} (default) for change scores against an MCID, or
+\code{"final"} for scores at follow-up against a PASS. It matters when lower is
+better: a responder has a change of \code{-threshold} or lower, or a final
+score of \code{threshold} or lower.}
 }
 \value{
 A data frame with n, number of responders, proportion and Wilson
@@ -27,6 +39,9 @@ proportion of patients who reach them, not compared with a group mean.
 }
 \examples{
 set.seed(1); proportion_reaching(rnorm(60, 10, 12), threshold = 11.5)
+# Final pain scores against a PASS of 3 or less: 4 of 6 patients
+proportion_reaching(c(1, 2, 2, 3, 4, 6), threshold = 3,
+                    higher_is_better = FALSE, type = "final")
 }
 \references{
 Wilson EB (1927). J Am Stat Assoc 22:209-12.
