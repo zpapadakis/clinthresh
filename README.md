@@ -121,7 +121,7 @@ Each entry starts with the part of the package or app that it supports.
 11. **Minimal detectable change, and how it differs from minimal important change.** de Vet HCW, Terwee CB, Ostelo RW, Beckerman H, Knol DL, Bouter LM. Minimal changes in health status questionnaires: distinction between minimally detectable change and minimally important change. Health Qual Life Outcomes. 2006;4:54. https://doi.org/10.1186/1477-7525-4-54
 12. **Small-telescopes bound for replication studies.** Simonsohn U. Small telescopes: detectability and the evaluation of replication results. Psychol Sci. 2015;26(5):559–69. https://doi.org/10.1177/0956797614567341
 13. **Why a non-significant result is not read as “no difference”.** Altman DG, Bland JM. Absence of evidence is not evidence of absence. BMJ. 1995;311(7003):485. https://doi.org/10.1136/bmj.311.7003.485
-14. **Why replication tools are included: replicability in sports and exercise science.** Murphy J, Caldwell AR, Mesquida C, Ladell AJM, Encarnación-Martínez A, Tual A, et al. Estimating the replicability of sports and exercise science research. Sports Med. 2025;55(10):2659–79. https://doi.org/10.1007/s40279-025-02201-w
+14. **Why replication tools are included: replicability in sports and exercise science.** Murphy J, Caldwell AR, Mesquida C, Ladell AJM, Encarnación-Martínez A, Tual A, et al. Estimating the replicability of sports and exercise science research. Sports Med. 2025;55(10):2659–79. Correction: 2025;55(10):2681–3. https://doi.org/10.1007/s40279-025-02201-w
 
 ### Studies used as worked examples
 
