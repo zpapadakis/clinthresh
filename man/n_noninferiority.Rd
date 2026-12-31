@@ -41,5 +41,5 @@ Sample size for a non-inferiority trial
 n_noninferiority(margin = 8, sd = 20)
 }
 \references{
-Piaggio G et al. (2012). JAMA 308:2594-604.
+Piaggio G et al. (2012). JAMA 308:2594-604. \doi{10.1001/jama.2012.87802}
 }

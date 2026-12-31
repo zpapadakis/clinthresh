@@ -28,3 +28,7 @@ proportion of patients who reach them, not compared with a group mean.
 \examples{
 set.seed(1); proportion_reaching(rnorm(60, 10, 12), threshold = 11.5)
 }
+\references{
+Wilson EB (1927). J Am Stat Assoc 22:209-12.
+\doi{10.1080/01621459.1927.10502953}
+}

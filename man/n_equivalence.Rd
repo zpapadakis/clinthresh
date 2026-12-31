@@ -42,4 +42,5 @@ n_equivalence(sesoi = 1.57, sd = 3.3, design = "paired")
 }
 \references{
 Lakens D (2017). Soc Psychol Personal Sci 8:355-62.
+\doi{10.1177/1948550617697177}
 }

@@ -27,5 +27,5 @@ swc(sd = 7.85)          # 1.57
 swc(c(30, 34, 41, 38, 29, 45))
 }
 \references{
-Hopkins WG (2000). Sports Med 30:1-15.
+Hopkins WG (2000). Sports Med 30:1-15. \doi{10.2165/00007256-200030010-00001}
 }

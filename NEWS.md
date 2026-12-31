@@ -6,6 +6,9 @@
 * Web app: minus signs, dashes, raised decimal points and decimal commas copied from papers are read correctly in number boxes (the browser used to drop a pasted "−"); text or missing values in pasted raw data are reported instead of skipped, which could shift the pairs; counts must be whole numbers; very small values are shown with enough decimals; thresholds in SD units are flagged; planning keeps alpha at 0.025 when the aim is switched; sample sizes up to 1,000,000 are found without delay; every invalid entry gives a specific message.
 * Functions check their inputs (degrees of freedom, SDs, group sizes, events, ICC). `read_ci()` gains `df`.
 * The review is cited as accepted for publication.
+* New reference list with DOIs in the README and in the web app ("How to read · Cite · References"): the source of each calculation and of each worked example. Help pages give DOIs, and the LEFS row of `mcid_reference` now has one.
+* Removed the unused software paper draft (`paper/`).
+* The KANON trial is shown as early minus optional reconstruction (-0.2, 95% CI -6.8 to 6.5) in every example; the help pages of `tost_ci()`, `report_sentence()` and `plot_equivalence()` used the opposite direction. Conclusions are unchanged.
 
 # clinthresh 0.2.3
 

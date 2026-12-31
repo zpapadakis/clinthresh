@@ -32,6 +32,8 @@
 #'   `ci`, `level`, `ci_95`, `equivalence_holds_for`, `importance_holds_for` (`NA` when
 #'   the interval includes zero), `noninferiority_holds_for`, `threshold` and
 #'   `pattern` (`NA` without a threshold).
+#' @references Neuhauser M (2010). An equivalence test based on n and p. J Mod
+#'   Appl Stat Methods 9:304-7. \doi{10.22237/jmasm/1272688140}
 #' @examples
 #' # KANON (early minus optional ACL reconstruction), KOOS4 at 2 years
 #' read_ci(-6.8, 6.5, estimate = -0.2, threshold = 8)

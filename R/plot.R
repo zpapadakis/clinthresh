@@ -10,7 +10,7 @@
 #' @return A ggplot object.
 #' @examples
 #' if (requireNamespace("ggplot2", quietly = TRUE)) {
-#'   plot_equivalence(KANON = tost_ci(-6.5, 6.8, 8),
+#'   plot_equivalence(KANON = tost_ci(-6.8, 6.5, 8),
 #'                    RESTORE = tost_ci(-0.9, 0.2, 1.8))
 #' }
 #' @export

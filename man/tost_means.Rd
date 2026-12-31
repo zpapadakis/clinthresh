@@ -49,3 +49,6 @@ within-person differences.
 tost_means(10, 5, 30, 8, 7, 25, sesoi = 5)
 tost_means(0.23, 3.26, 40, sesoi = 1.57, paired = TRUE)
 }
+\references{
+Welch BL (1947). Biometrika 34:28-35. \doi{10.1093/biomet/34.1-2.28}
+}

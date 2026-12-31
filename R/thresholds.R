@@ -9,7 +9,7 @@
 #' @param sd Between-subject standard deviation, if already known.
 #' @param factor Fraction of the standard deviation (default 0.2).
 #' @return The smallest worthwhile change in the units of `x`.
-#' @references Hopkins WG (2000). Sports Med 30:1-15.
+#' @references Hopkins WG (2000). Sports Med 30:1-15. \doi{10.2165/00007256-200030010-00001}
 #' @examples
 #' swc(sd = 7.85)          # 1.57
 #' swc(c(30, 34, 41, 38, 29, 45))
@@ -49,6 +49,7 @@ sem_icc <- function(sd, icc) {
 #' @param level Confidence level (default 0.95; 0.90 is also common).
 #' @return The minimal detectable change in the units of the outcome.
 #' @references de Vet HC et al. (2006). Health Qual Life Outcomes 4:54.
+#'   \doi{10.1186/1477-7525-4-54}
 #' @examples
 #' mdc(sem = 6.7, level = 0.90)   # about 15.6
 #' mdc(sd = 20, icc = 0.90)
@@ -77,7 +78,7 @@ mdc <- function(sem = NULL, sd = NULL, icc = NULL, level = 0.95) {
 #' @param sd Optional standard deviation to convert the bound into raw units
 #'   (for paired designs, the SD of the differences).
 #' @return The standardized bound d33, or the raw bound when `sd` is given.
-#' @references Simonsohn U (2015). Psychol Sci 26:559-69.
+#' @references Simonsohn U (2015). Psychol Sci 26:559-69. \doi{10.1177/0956797614567341}
 #' @examples
 #' small_telescope(25, type = "paired")   # about 0.32
 #' @export
@@ -123,6 +124,7 @@ power_equivalence <- function(n, sesoi, sd, true_diff = 0, alpha = 0.025,
 #' @param power Target power (default 0.80; 0.90 is often preferred).
 #' @return Sample size per group (two-sample) or number of pairs (paired).
 #' @references Lakens D (2017). Soc Psychol Personal Sci 8:355-62.
+#'   \doi{10.1177/1948550617697177}
 #' @examples
 #' n_equivalence(sesoi = 8, sd = 20)                 # KOOS-type outcome
 #' n_equivalence(sesoi = 1.57, sd = 3.3, design = "paired")
@@ -150,7 +152,7 @@ n_equivalence <- function(sesoi, sd, true_diff = 0, alpha = 0.025, power = 0.80,
 #' @param power Target power (default 0.80).
 #' @param design `"two.sample"` or `"paired"`.
 #' @return Sample size per group, or number of pairs.
-#' @references Piaggio G et al. (2012). JAMA 308:2594-604.
+#' @references Piaggio G et al. (2012). JAMA 308:2594-604. \doi{10.1001/jama.2012.87802}
 #' @examples
 #' n_noninferiority(margin = 8, sd = 20)
 #' @export
@@ -181,6 +183,8 @@ n_noninferiority <- function(margin, sd, true_diff = 0, alpha = 0.025, power = 0
 #' @param level Confidence level for the Wilson interval (default 0.95).
 #' @return A data frame with n, number of responders, proportion and Wilson
 #'   confidence interval.
+#' @references Wilson EB (1927). J Am Stat Assoc 22:209-12.
+#'   \doi{10.1080/01621459.1927.10502953}
 #' @examples
 #' set.seed(1); proportion_reaching(rnorm(60, 10, 12), threshold = 11.5)
 #' @export

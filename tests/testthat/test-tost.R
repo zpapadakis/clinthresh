@@ -1,6 +1,6 @@
 test_that("tost_ci reproduces the worked examples in the review", {
-  k <- tost_ci(-6.5, 6.8, sesoi = 8, alpha = 0.05)                 # KANON
-  expect_equal(round(k$ci_equivalence, 1), c(-5.4, 5.7))
+  k <- tost_ci(-6.8, 6.5, sesoi = 8, alpha = 0.05)                 # KANON, early minus optional
+  expect_equal(round(k$ci_equivalence, 1), c(-5.7, 5.4))
   expect_equal(round(k$p_tost, 2), 0.01)
   expect_true(k$equivalent)
   r <- tost_ci(-0.9, 0.2, sesoi = 1.8, alpha = 0.05)               # RESTORE
@@ -40,7 +40,7 @@ test_that("classify_ci returns each pattern", {
 })
 
 test_that("report_sentence and print produce text", {
-  x <- tost_ci(-6.5, 6.8, sesoi = 8, alpha = 0.05)
+  x <- tost_ci(-6.8, 6.5, sesoi = 8, alpha = 0.05)
   expect_match(report_sentence(x, "points"), "lies inside")
   expect_output(print(x), "Equivalence test")
 })

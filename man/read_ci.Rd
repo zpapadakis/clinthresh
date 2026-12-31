@@ -63,3 +63,7 @@ read_ci(-6.8, 6.5, estimate = -0.2, threshold = 8)
 # UKSTAR (brace minus cast), ATRS at 9 months
 read_ci(-4.9, 2.1, estimate = -1.38)$noninferiority_holds_for
 }
+\references{
+Neuhauser M (2010). An equivalence test based on n and p. J Mod
+Appl Stat Methods 9:304-7. \doi{10.22237/jmasm/1272688140}
+}

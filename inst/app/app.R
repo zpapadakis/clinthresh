@@ -39,8 +39,8 @@ ui <- fluidPage(
                        c("Reading a published trial (threshold not fixed by me in advance)" = "read",
                          "Planning or reporting my own trial (threshold fixed in advance)" = "plan")),
           p("Enter a between-group difference (no effect = 0) and its confidence interval as reported in a paper. Do not enter odds, risk or hazard ratios (no effect = 1) as they are; use their natural logs."),
-          numericInput("lo", "Lower confidence limit", -6.5),
-          numericInput("hi", "Upper confidence limit", 6.8),
+          numericInput("lo", "Lower confidence limit", -6.8),
+          numericInput("hi", "Upper confidence limit", 6.5),
           numericInput("est", "Point estimate (optional; blank = CI midpoint)", NA),
           selectInput("lvl", "Confidence level of the reported CI", c("95%" = 0.95, "90%" = 0.90, "99%" = 0.99)),
           numericInput("df", "Degrees of freedom (optional; blank = normal approximation)", NA),
@@ -99,7 +99,9 @@ ui <- fluidPage(
         tags$li(tags$b("Practically equivalent:"), " the interval includes zero and stays inside the threshold."),
         tags$li(tags$b("Inconclusive:"), " the interval includes zero and reaches past the threshold. The study cannot tell.")),
       p("Technical note: every judgment uses the reported 95% CI (alpha = 0.025 per one-sided test, the CONSORT convention for equivalence and non-inferiority trials)."),
-      p("Results from summary statistics are approximations. When raw data are available, analyze them directly (for example with the TOSTER package)."))
+      p("Results from summary statistics are approximations. When raw data are available, analyze them directly (for example with the TOSTER package)."),
+      p("References for each calculation, with DOIs: ",
+        tags$a(href = "https://github.com/zpapadakis/clinthresh#references", "github.com/zpapadakis/clinthresh#references")))
   ),
   div(class = "cite", cite_text)
 )

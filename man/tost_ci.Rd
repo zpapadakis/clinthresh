@@ -67,10 +67,15 @@ the equivalence interval, so the conclusion can be read straight off the
 printed interval even when the reported estimate is not its midpoint.
 }
 \examples{
-# KANON trial: KOOS4 difference 0.2 (95\% CI -6.5 to 6.8), margin 8 points
-tost_ci(lower = -6.5, upper = 6.8, sesoi = 8)
+# KANON trial: KOOS4 difference -0.2 (95\% CI -6.8 to 6.5), early minus
+# optional reconstruction (the paper prints optional minus early), margin 8 points
+tost_ci(lower = -6.8, upper = 6.5, sesoi = 8, estimate = -0.2)
 }
 \references{
-Schuirmann DJ (1987). J Pharmacokinet Biopharm 15:657-80.
-Lakens D (2017). Soc Psychol Personal Sci 8:355-62.
+Schuirmann DJ (1987). J Pharmacokinet Biopharm 15:657-80. \doi{10.1007/BF01068419}
+
+Lakens D (2017). Soc Psychol Personal Sci 8:355-62. \doi{10.1177/1948550617697177}
+
+Altman DG, Bland JM (2011). BMJ 343:d2304 (standard error from a confidence
+interval). \doi{10.1136/bmj.d2304}
 }

@@ -28,4 +28,5 @@ mdc(sd = 20, icc = 0.90)
 }
 \references{
 de Vet HC et al. (2006). Health Qual Life Outcomes 4:54.
+\doi{10.1186/1477-7525-4-54}
 }

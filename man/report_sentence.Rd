@@ -21,5 +21,5 @@ Writes a plain-language sentence that can be pasted into a results or
 discussion section.
 }
 \examples{
-report_sentence(tost_ci(-6.5, 6.8, sesoi = 8), units = "points")
+report_sentence(tost_ci(-6.8, 6.5, sesoi = 8), units = "points")
 }

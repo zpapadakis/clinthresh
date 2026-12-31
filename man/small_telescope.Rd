@@ -35,5 +35,5 @@ study.
 small_telescope(25, type = "paired")   # about 0.32
 }
 \references{
-Simonsohn U (2015). Psychol Sci 26:559-69.
+Simonsohn U (2015). Psychol Sci 26:559-69. \doi{10.1177/0956797614567341}
 }
